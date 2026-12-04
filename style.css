@@ -1,0 +1,381 @@
+/* ==========================================================================
+   [커스터마이징 가이드] 
+   아래 :root 안의 색상 코드나 수치를 변경하면 페이지 전체 분위기가 한 번에 바뀝니다.
+   ========================================================================== */
+:root {
+    /* 배경 그라데이션 색상 (상단: 미드나잇 블루 -> 하단: 딥 퍼플/인디고) */
+    --bg-top: #070913;
+    --bg-bottom: #131126;
+
+    /* 주조색 (차가운 네온 블루 & 딥 바이올렛) */
+    --neon-blue: #5ce1e6;
+    --neon-blue-glow: rgba(92, 225, 230, 0.25);
+    --deep-violet: #9d4edd;
+    --violet-glow: rgba(157, 78, 221, 0.22);
+
+    /* 카드(글래스모피즘) 배경 및 테두리 */
+    --card-bg: rgba(15, 18, 35, 0.7);
+    --card-border: rgba(92, 225, 230, 0.15);
+    --card-border-hover: rgba(92, 225, 230, 0.45);
+
+    /* 텍스트 컬러 (순백색 대신 차가운 달빛 톤의 아이스 화이트 & 쿨 그레이) */
+    --text-main: #e2e8f0;
+    --text-sub: #94a3b8;
+    --text-muted: #64748b;
+}
+
+/* ==========================================================================
+   1. 기본 초기화 및 배경 스타일
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* 모던한 산세리프 폰트 적용 */
+    font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-main);
+    /* 차가운 겨울밤과 몽환적 라운지가 섞인 깊은 밤 그라데이션 */
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* 배경 뒤쪽에 흐릿하게 번지는 원형 빛망울 (가로등 및 클럽 조명 잔상) */
+.ambient-light {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none; /* 마우스 클릭 방해 금지 */
+    z-index: 0;
+}
+
+/* 왼쪽 상단의 푸른빛 조명 잔상 (위치나 크기를 바꾸려면 top, left, width, height 조절) */
+.light-blue {
+    width: 450px;
+    height: 450px;
+    top: -100px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(92, 225, 230, 0.14) 0%, transparent 70%);
+}
+
+/* 오른쪽 하단의 보랏빛 조명 잔상 */
+.light-violet {
+    width: 520px;
+    height: 520px;
+    bottom: -120px;
+    right: -100px;
+    background: radial-gradient(circle, rgba(157, 78, 221, 0.16) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   2. 전체 레이아웃 컨테이너 (요청하신 Flex 수직 중앙 정렬 구조)
+   ========================================================================== */
+.container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1180px; /* 전체 콘텐츠 최대 너비 */
+    margin: 0 auto;
+    padding: 70px 24px 50px;
+}
+
+/* ==========================================================================
+   3. 헤더 영역 (타이틀 스타일 & 등장 애니메이션)
+   ========================================================================== */
+.playlist-header {
+    text-align: center;
+    margin-bottom: 56px;
+    /* 페이지 로드 시 서서히 스며들듯 나타나는 효과 */
+    animation: fadeInUp 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* 상단 작은 영문 라벨 (MY LIFE PLAYLIST) */
+.playlist-header .subtitle {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.35em; /* 차갑고 도시적인 느낌을 위한 자간 확장 */
+    color: var(--neon-blue);
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+/* 메인 타이틀 (Midnight Walk) */
+.playlist-header h1 {
+    font-size: 3rem;
+    font-weight: 200; /* 얇고 세련된 폰트 두께 */
+    letter-spacing: 0.12em;
+    color: var(--text-main);
+    opacity: 0.85;
+    /* 은은한 푸른빛 네온 잔상 */
+    text-shadow: 0 0 24px rgba(92, 225, 230, 0.35), 0 0 48px rgba(157, 78, 221, 0.2);
+}
+
+/* ==========================================================================
+   4. 트랙 카드 목록 배치 (데스크탑 3열 / 모바일 1열 자동 반응형)
+   ========================================================================== */
+.playlist-tracks {
+    display: grid;
+    /* 화면 크기에 맞춰 3개의 카드가 여유로운 간격으로 나란히 배치됨 */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px; /* 카드 사이의 여백 */
+    width: 100%;
+}
+
+/* ==========================================================================
+   5. 개별 곡 소개 카드 (글래스모피즘 + 네온 글로우 + 호버 인터랙션)
+   ========================================================================== */
+.track-card {
+    display: flex;
+    flex-direction: column;
+    /* 글래스모피즘 핵심 속성: 반투명 다크 네이비 + 배경 블러 */
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px); /* 사파리 브라우저 호환 */
+    
+    /* 얇고 시크한 유리 테두리 */
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 26px;
+
+    /* 안쪽과 바깥쪽에 은은하게 번지는 푸른빛/보랏빛 조명 효과 */
+    box-shadow: 
+        0 12px 32px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(92, 225, 230, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.06);
+
+    /* 느리고 유려한 화면 전환 효과 */
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+    /* 초기 애니메이션 상태 (순차적 등장을 위해 투명하게 시작) */
+    opacity: 0;
+    animation: fadeInUp 1s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+/* 세 개의 카드가 0.15초 간격으로 순차적으로 부드럽게 떠오름 */
+.track-card:nth-child(1) { animation-delay: 0.15s; }
+.track-card:nth-child(2) { animation-delay: 0.3s; }
+.track-card:nth-child(3) { animation-delay: 0.45s; }
+
+/* 카드에 마우스를 올렸을 때 (Hover) 인터랙션 */
+.track-card:hover {
+    transform: translateY(-6px); /* 위로 살짝 떠오름 */
+    border-color: var(--card-border-hover); /* 테두리 네온 블루가 선명해짐 */
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 0 32px var(--neon-blue-glow),
+        0 0 50px var(--violet-glow),
+        inset 0 1px 1px rgba(92, 225, 230, 0.2);
+}
+
+/* ==========================================================================
+   6. 앨범 썸네일 이미지 및 유튜브 재생 오버레이
+   ========================================================================== */
+.track-thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* 정사각형 앨범 커버 비율 유지 (원하면 16 / 9 로 변경 가능) */
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.track-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 이미지 비율이 깨지지 않고 꽉 차게 자름 */
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1), filter 0.4s ease;
+}
+
+/* 썸네일 위에 마우스를 올렸을 때 나타나는 어두운 재생 안내막 */
+.play-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 9, 19, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.play-overlay span {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--neon-blue);
+    padding: 8px 16px;
+    border: 1px solid rgba(92, 225, 230, 0.4);
+    border-radius: 999px;
+    background: rgba(15, 18, 35, 0.8);
+    box-shadow: 0 0 15px rgba(92, 225, 230, 0.2);
+}
+
+/* 카드 호버 시 이미지 확대 및 오버레이 표시 */
+.track-thumbnail:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.85);
+}
+
+.track-thumbnail:hover .play-overlay {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   7. 곡 정보 텍스트 (트랙 번호, 제목, 아티스트, 소개, 감상평)
+   ========================================================================== */
+.track-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* 카드 높이가 다를 때도 하단 버튼 위치를 일정하게 맞춤 */
+}
+
+/* TRACK 01, 02, 03 라벨 */
+.track-number {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: var(--neon-blue);
+    opacity: 0.85;
+    margin-bottom: 6px;
+}
+
+/* 노래 제목 (h2) */
+.song-title {
+    font-size: 1.45rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+/* 아티스트 이름 */
+.artist-name {
+    font-size: 0.9rem;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--text-sub);
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    /* 은은한 네온 구분선 */
+    border-bottom: 1px solid rgba(92, 225, 230, 0.12);
+}
+
+/* 곡 소개(About Track) & 내 감상평(My Note) 공통 영역 */
+.song-intro,
+.my-opinion {
+    margin-bottom: 16px;
+}
+
+/* 소제목 (About Track / My Note) */
+.song-intro h3,
+.my-opinion h3 {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--deep-violet);
+    margin-bottom: 6px;
+}
+
+/* 내 감상평 소제목은 네온 블루 톤으로 살짝 차별화 */
+.my-opinion h3 {
+    color: var(--neon-blue);
+    opacity: 0.85;
+}
+
+/* 본문 텍스트 스타일 */
+.song-intro p,
+.my-opinion p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--text-sub);
+    line-height: 1.65;
+    word-break: keep-all; /* 한글 단어가 어색하게 중간에서 잘리지 않도록 설정 */
+}
+
+/* 내 감상평 박스에 은은한 배경 포인트 추가 */
+.my-opinion {
+    background: rgba(92, 225, 230, 0.03);
+    border-left: 2px solid rgba(92, 225, 230, 0.3);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+}
+
+.my-opinion p {
+    color: var(--text-main);
+    opacity: 0.9;
+}
+
+/* ==========================================================================
+   8. 하단 유튜브 이동 링크 버튼
+   ========================================================================== */
+.yt-link {
+    margin-top: auto; /* 항상 카드 맨 아래쪽에 정렬 */
+    padding-top: 14px;
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--neon-blue);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: all 0.3s ease;
+}
+
+.yt-link:hover {
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(92, 225, 230, 0.6);
+    transform: translateX(4px); /* 마우스를 올리면 화살표 방향으로 살짝 이동 */
+}
+
+/* ==========================================================================
+   9. 미니멀 푸터 영역
+   ========================================================================== */
+.playlist-footer {
+    margin-top: 64px;
+    text-align: center;
+    opacity: 0.4; /* 극도로 절제된 희미한 표현 */
+    font-size: 0.78rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--text-sub);
+}
+
+/* ==========================================================================
+   10. 애니메이션 및 반응형 미디어 쿼리
+   ========================================================================== */
+/* 아래에서 위로 스며들듯 나타나는 페이드인 애니메이션 */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 태블릿 및 모바일 화면 대응 (화면 너비가 960px 이하일 때 1열로 차분하게 배치) */
+@media (max-width: 960px) {
+    .playlist-tracks {
+        grid-template-columns: 1fr;
+        max-width: 480px; /* 모바일에서 카드가 너무 넓어지지 않도록 제한 */
+    }
+
+    .playlist-header h1 {
+        font-size: 2.2rem;
+    }
+}
