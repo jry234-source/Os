@@ -3,171 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>플레이리스트 추천 | 내 인생의 명곡 PLAYLIST</title>
-    <!-- 깔끔하고 세련된 산세리프 폰트 (Pretendard & Inter) 연결 -->
+    <title>Midnight Walk | 내 인생의 명곡 PLAYLIST</title>
+    <!-- 모던 산세리프 폰트 (Pretendard & Inter) 연결 -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
     <!-- style.css 파일 연결 -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- [배경 효과 영역] 고정된 배경 레이어 (z-index: -1) -->
+    <!-- [배경 효과 영역] 다채로운 오로라 빛망울 + 밤공기 입자 & 그리드 -->
     <div class="background-stage" aria-hidden="true">
-        <!-- 1. 느리게 유영하는 3개의 오로라/조명 오브(Orb) -->
-        <div class="ambient-orb orb-blue"></div>
-        <div class="ambient-orb orb-violet"></div>
-        <div class="ambient-orb orb-indigo"></div>
+        <!-- 4가지 색상의 유영하는 오로라 빛망울 -->
+        <div class="aurora-orb orb-cyan"></div>
+        <div class="aurora-orb orb-violet"></div>
+        <div class="aurora-orb orb-magenta"></div>
+        <div class="aurora-orb orb-mint"></div>
 
-        <!-- 2. 중앙에서 심장 박동처럼 느리게 퍼지는 원형 파동(Pulse) -->
-        <div class="beat-pulse"></div>
-
-        <!-- 3. 차가운 밤공기의 입자감을 살리는 미세한 노이즈/그레인 오버레이 -->
-        <div class="noise-overlay"></div>
+        <!-- 희미한 원근감 격자(Grid) & 떠다니는 밤공기 입자(Particles) -->
+        <div class="ambient-grid"></div>
+        <div class="ambient-particles"></div>
     </div>
 
-
-    <!-- 전체 레이아웃을 감싸는 컨테이너 -->
+    <!-- 전체 레이아웃 컨테이너 -->
     <div class="container">
         
-        <!-- 1. 헤더 영역: 타이틀 배치 -->
+        <!-- 1. 헤더 영역: 타이틀과 서사적 서브 카피 -->
         <header class="playlist-header">
-            <p class="subtitle">MY LIFE PLAYLIST</p>
-            <!-- 필요시 아래 h1 제목을 원하는 문구로 수정하세요 -->
-            <h1>플레이리스트 추천</h1>
+            <span class="header-badge">LATE NIGHT LOUNGE &middot; CURATED</span>
+            <h1>Midnight Walk</h1>
+            <p class="header-subcopy">추운 밤, 이어폰 속 나만의 작은 라운지</p>
         </header>
 
-        <!-- 2. 메인 영역: 3개의 곡 소개 섹션 -->
-        <main class="playlist-tracks">
+        <!-- 2. 메인 영역: <section>으로 감싸고 각 트랙을 <article>로 분리 -->
+        <section class="playlist-tracks" aria-label="추천 플레이리스트 트랙 목록">
 
-            <!-- ================= 첫 번째 트랙: 노엘 - 영원히 ================= -->
-            <section class="track-card" aria-label="첫 번째 추천곡">
-                <div class="track-thumbnail">
-                    <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" title="유튜브에서 영원히 듣기">
-                        <img src="song1.jpg" alt="노엘 - 영원히 앨범 커버">
-                        <div class="play-overlay">
-                            <span>▶ Listen on YouTube</span>
-                        </div>
-                    </a>
+            <!-- ================= TRACK 01: 노엘 - 영원히 ================= -->
+            <article class="track-card">
+                <!-- 카드 상단: 트랙 번호, 타임스탬프 & 무드 뱃지 -->
+                <div class="card-top-meta">
+                    <span class="track-time">TRACK 01 &middot; 02:30 AM</span>
+                    <span class="mood-badge badge-cyan">#MelodicHipHop</span>
                 </div>
 
-                <div class="track-info">
-                    <span class="track-number">TRACK 01</span>
+                <!-- 감각적인 앨범 아트 & LP 바이닐 디스크 썸네일 -->
+                <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="artwork-wrapper" title="YouTube에서 영원히 듣기">
+                    <!-- CSS 추상 그라데이션 & LP판 아트워크 -->
+                    <div class="vinyl-disc disc-1"></div>
+                    <div class="album-cover art-1">
+                        <img src="song1.jpg" alt="노엘 - 영원히 앨범 커버" onerror="this.style.display='none'">
+                    </div>
+                </a>
+
+                <!-- 곡 타이틀 및 아티스트 -->
+                <div class="track-title-group">
                     <h2 class="song-title">영원히</h2>
                     <p class="artist-name">노엘 (NO:EL)</p>
+                </div>
 
-                    <!-- [입력 필요 1-1] 첫 번째 노래에 대한 간단한 소개를 아래 <p> 태그 안에 작성해 주세요 -->
+                <div class="prism-divider"></div>
+
+                <!-- 곡 소개 & 감상평 -->
+                <div class="track-descriptions">
                     <div class="song-intro">
                         <h3>About Track</h3>
                         <p>
-                            <!-- 여기에 첫 번째 곡의 분위기나 간단한 소개글을 입력하세요 -->
                             2023년 발매된 EP 《TRIPONOEL》의 수록곡으로, 감성적인 기타 선율과 담백한 비트가 어우러진 멜로딕 힙합 트랙입니다. 자극적인 플로우보다 읊조리듯 내뱉는 톤과 서정적인 멜로디 라인이 중심을 이루며, 시간이 흘러도 변치 않기를 바라는 마음과 내면의 솔직한 감정을 담고 있습니다.
                         </p>
                     </div>
 
-                    <!-- [입력 필요 1-2] 첫 번째 노래에 대한 나만의 감상평/의견을 아래 <p> 태그 안에 작성해 주세요 -->
                     <div class="my-opinion">
                         <h3>My Note</h3>
                         <p>
-                            <!-- 여기에 이 노래를 인생 명곡으로 꼽은 이유나 개인적인 감상을 입력하세요 -->
-                            힙합을 평소 즐겨 듣지 않는 사람도 거부감 없이 빠져들 수 있을 만큼 멜로디가 유려하고 감성적입니다. 따라서
-
-                            늦은 밤 혼자 산책하거나 생각을 정리할 때 틀어두기 좋은 아련하고 차분한 무드를 선사합니다.
+                            힙합을 평소 즐겨 듣지 않는 사람도 거부감 없이 빠져들 수 있을 만큼 멜로디가 유려하고 감성적입니다. 늦은 밤 혼자 산책하거나 생각을 정리할 때 틀어두기 좋은 아련하고 차분한 무드를 선사합니다.
                         </p>
                     </div>
-
-                    <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="yt-link">
-                        YouTube에서 감상하기 ↗
-                    </a>
-                </div>
-            </section>
-
-            <!-- ================= 두 번째 트랙: 카더가든 - homesweethome ================= -->
-            <section class="track-card" aria-label="두 번째 추천곡">
-                <div class="track-thumbnail">
-                    <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" title="유튜브에서 homesweethome 듣기">
-                        <img src="song2.jpg" alt="카더가든 - homesweethome 앨범 커버">
-                        <div class="play-overlay">
-                            <span>▶ Listen on YouTube</span>
-                        </div>
-                    </a>
                 </div>
 
-                <div class="track-info">
-                    <span class="track-number">TRACK 02</span>
+                <!-- 하단 에디토리얼 뮤직 플레이어 바 -->
+                <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="mini-player" aria-label="YouTube에서 영원히 재생">
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 44%;"></div>
+                    </div>
+                    <div class="player-controls">
+                        <span class="time-stamp">01:28 / 03:18</span>
+                        <span class="play-btn">▶ LISTEN</span>
+                    </div>
+                </a>
+            </article>
+
+            <!-- ================= TRACK 02: 카더가든 - homesweethome ================= -->
+            <article class="track-card">
+                <div class="card-top-meta">
+                    <span class="track-time">TRACK 02 &middot; 03:15 AM</span>
+                    <span class="mood-badge badge-purple">#ChillIndie</span>
+                </div>
+
+                <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="artwork-wrapper" title="YouTube에서 homesweethome 듣기">
+                    <div class="vinyl-disc disc-2"></div>
+                    <div class="album-cover art-2">
+                        <img src="song2.jpg" alt="카더가든 - homesweethome 앨범 커버" onerror="this.style.display='none'">
+                    </div>
+                </a>
+
+                <div class="track-title-group">
                     <h2 class="song-title">homesweethome</h2>
                     <p class="artist-name">카더가든 (Car, the garden)</p>
+                </div>
 
-                    <!-- [입력 필요 2-1] 두 번째 노래에 대한 간단한 소개를 아래 <p> 태그 안에 작성해 주세요 -->
+                <div class="prism-divider"></div>
+
+                <div class="track-descriptions">
                     <div class="song-intro">
                         <h3>About Track</h3>
                         <p>
-                            <!-- 여기에 두 번째 곡의 분위기나 간단한 소개글을 입력하세요 -->
                             2017년 발매된 정규 1집 《APARTMENT》의 타이틀곡입니다. 하루를 마치고 텅 빈 집에 돌아왔을 때 밀려오는 공허함과 외로움, 그리고 따뜻한 온기를 그리워하는 마음을 담았습니다. 담담하게 시작해 후반부로 갈수록 폭발하듯 터져 나오는 카더가든 특유의 허스키하고 깊은 음색과 밴드 사운드가 압권입니다.
                         </p>
                     </div>
 
-                    <!-- [입력 필요 2-2] 두 번째 노래에 대한 나만의 감상평/의견을 아래 <p> 태그 안에 작성해 주세요 -->
                     <div class="my-opinion">
                         <h3>My Note</h3>
                         <p>
-                            <!-- 여기에 이 노래를 인생 명곡으로 꼽은 이유나 개인적인 감상을 입력하세요 -->
                             'Home Sweet Home'이라는 달콤한 제목과 달리, 지친 일상 끝에 마주하는 씁쓸한 고독을 역설적으로 그려내어 깊은 여운과 위로를 줍니다. 밤늦게 귀가하는 길에 들으면 누구나 한 번쯤 겪었을 감정을 정확히 건드려 주어 공감대를 형성하기 좋습니다.
                         </p>
                     </div>
-
-                    <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="yt-link">
-                        YouTube에서 감상하기 ↗
-                    </a>
-                </div>
-            </section>
-
-            <!-- ================= 세 번째 트랙: A$AP Rocky - Am I Dreaming ================= -->
-            <section class="track-card" aria-label="세 번째 추천곡">
-                <div class="track-thumbnail">
-                    <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" title="유튜브에서 Am I Dreaming 듣기">
-                        <img src="song3.jpg" alt="A$AP Rocky - Am I Dreaming 앨범 커버">
-                        <div class="play-overlay">
-                            <span>▶ Listen on YouTube</span>
-                        </div>
-                    </a>
                 </div>
 
-                <div class="track-info">
-                    <span class="track-number">TRACK 03</span>
+                <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="mini-player" aria-label="YouTube에서 homesweethome 재생">
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 62%;"></div>
+                    </div>
+                    <div class="player-controls">
+                        <span class="time-stamp">02:41 / 04:19</span>
+                        <span class="play-btn">▶ LISTEN</span>
+                    </div>
+                </a>
+            </article>
+
+            <!-- ================= TRACK 03: A$AP Rocky - Am I Dreaming ================= -->
+            <article class="track-card">
+                <div class="card-top-meta">
+                    <span class="track-time">TRACK 03 &middot; 04:05 AM</span>
+                    <span class="mood-badge badge-pink">#DreamyR&amp;B</span>
+                </div>
+
+                <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="artwork-wrapper" title="YouTube에서 Am I Dreaming 듣기">
+                    <div class="vinyl-disc disc-3"></div>
+                    <div class="album-cover art-3">
+                        <img src="song3.jpg" alt="A$AP Rocky - Am I Dreaming 앨범 커버" onerror="this.style.display='none'">
+                    </div>
+                </a>
+
+                <div class="track-title-group">
                     <h2 class="song-title">Am I Dreaming</h2>
                     <p class="artist-name">A$AP Rocky</p>
+                </div>
 
-                    <!-- [입력 필요 3-1] 세 번째 노래에 대한 간단한 소개를 아래 <p> 태그 안에 작성해 주세요 -->
+                <div class="prism-divider"></div>
+
+                <div class="track-descriptions">
                     <div class="song-intro">
                         <h3>About Track</h3>
                         <p>
-                            <!-- 여기에 세 번째 곡의 분위기나 간단한 소개글을 입력하세요 -->
                             프로듀서 메트로 부민(Metro Boomin)의 웅장한 현악기 편곡 위에 신예 보컬 로이지(Roisee)의 몽환적이고 아련한 목소리, 그리고 에이셉 라키(A$AP Rocky)의 묵직하면서도 절제된 랩이 완벽한 조화를 이룹니다. 꿈을 쫓는 과정에서의 외로움과 그럼에도 포기하지 않고 앞으로 나아가겠다는 다짐을 담았습니다.
                         </p>
                     </div>
 
-                    <!-- [입력 필요 3-2] 세 번째 노래에 대한 나만의 감상평/의견을 아래 <p> 태그 안에 작성해 주세요 -->
                     <div class="my-opinion">
                         <h3>My Note</h3>
                         <p>
-                            <!-- 여기에 이 노래를 인생 명곡으로 꼽은 이유나 개인적인 감상을 입력하세요 -->
-                            클래식한 스트링 사운드와 힙합 비트가 결합해 한 편의 영화를 보는 듯한 벅찬 감동과 압도적인 스케일을 전달합니다.
-
-무언가에 도전하며 지쳐 있거나 동기부여가 필요한 친구에게 건네면, 몽환적인 분위기 속에서 강한 울림과 에너지를 선물할 수 있는 곡입니다.
+                            클래식한 스트링 사운드와 힙합 비트가 결합해 한 편의 영화를 보는 듯한 벅찬 감동과 압도적인 스케일을 전달합니다. 무언가에 도전하며 지쳐 있거나 동기부여가 필요한 친구에게 건네면, 몽환적인 분위기 속에서 강한 울림과 에너지를 선물할 수 있는 곡입니다.
                         </p>
                     </div>
-
-                    <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="yt-link">
-                        YouTube에서 감상하기 ↗
-                    </a>
                 </div>
-            </section>
 
-        </main>
+                <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="mini-player" aria-label="YouTube에서 Am I Dreaming 재생">
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 53%;"></div>
+                    </div>
+                    <div class="player-controls">
+                        <span class="time-stamp">02:14 / 04:16</span>
+                        <span class="play-btn">▶ LISTEN</span>
+                    </div>
+                </a>
+            </article>
+
+        </section>
 
         <!-- 3. 푸터 영역: 극도로 미니멀한 마무리 -->
         <footer class="playlist-footer">
-            <p>Open Source Development &amp; Application Project &middot; Midnight Playlist</p>
+            <p>Late Night Playlist &middot; Curated for Cold Walks</p>
         </footer>
 
     </div>
