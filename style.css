@@ -1,6 +1,6 @@
 /* ==========================================================================
    [커스터마이징 가이드]
-   :root 변수를 수정하면 스모키 무채색 베이스와 블루·바이올렛 네온 강도를 조절할 수 있습니다.
+   :root 변수를 수정하면 스모키 모노크롬 배경과 블루·바이올렛 네온 강도를 조절할 수 있습니다.
    ========================================================================== */
 :root {
     /* 베이스 그라데이션 (짙은 차콜 블랙 -> 스모키 그레이) */
@@ -21,8 +21,8 @@
     --smoky-lavender: #a78bfa;
 
     /* 글래스모피즘 카드 질감 */
-    --card-bg: rgba(15, 17, 26, 0.72);
-    --card-border: rgba(167, 139, 250, 0.2);
+    --card-bg: rgba(15, 17, 26, 0.75);
+    --card-border: rgba(167, 139, 250, 0.22);
 }
 
 /* ==========================================================================
@@ -90,7 +90,7 @@ body {
     animation: nebulaDrift3 15s ease-in-out infinite alternate;
 }
 
-/* 순백색 모션 블러 플래시 잔상 빛 번짐 */
+/* 은은한 화이트 플래시 잔상(Motion Blur 빛 번짐) */
 .motion-flash {
     position: absolute;
     width: 420px;
@@ -158,68 +158,38 @@ body {
     pointer-events: none;
 }
 
-/* 1. 좌측 상단 & 우측 하단 다중 회전 바이닐(LP) 레코드 */
+/* 1. 좌측 상단 & 우측 하단 배경 거대 회전 바이닐(LP) 레코드 */
 .bg-vinyl {
     position: absolute;
     border-radius: 50%;
     background:
-        /* 중앙 실버·바이올렛 홀로그램 라벨 */
         radial-gradient(circle, rgba(9, 10, 15, 0.95) 9%, rgba(167, 139, 250, 0.4) 10%, rgba(96, 165, 250, 0.28) 21%, transparent 22%),
-        /* 미세한 LP 레코드 홈(Groove) */
         repeating-radial-gradient(circle, rgba(226, 232, 240, 0.14) 0px, rgba(226, 232, 240, 0.14) 1px, transparent 2px, transparent 6px);
     border: 1px solid rgba(226, 232, 240, 0.18);
-    transition: animation-duration 0.45s ease;
+    transition: opacity 0.45s ease;
 }
 
 .vinyl-top-left {
-    width: 460px;
-    height: 460px;
+    width: 480px;
+    height: 480px;
     top: -150px;
     left: -150px;
     opacity: 0.18;
-    animation: vinylSpinCW 32s linear infinite;
-}
-
-.vinyl-top-left-sub {
-    width: 240px;
-    height: 240px;
-    top: 110px;
-    left: 120px;
-    opacity: 0.2;
-    animation: vinylSpinCCW 22s linear infinite;
+    animation: spin 32s linear infinite;
 }
 
 .vinyl-bottom-right {
-    width: 560px;
-    height: 560px;
+    width: 580px;
+    height: 580px;
     bottom: -180px;
     right: -170px;
     opacity: 0.18;
-    animation: vinylSpinCW 36s linear infinite;
+    animation: spin 38s linear infinite reverse;
 }
 
-.vinyl-bottom-right-sub {
-    width: 280px;
-    height: 280px;
-    bottom: 140px;
-    right: 160px;
-    opacity: 0.22;
-    animation: vinylSpinCCW 24s linear infinite;
-}
-
-/* 카드 호버 시 배경 LP판 회전이 미세하게 생동감을 띰 */
-body:has(.track-card:hover) .bg-vinyl {
-    opacity: 0.28;
-}
-
-@keyframes vinylSpinCW {
+@keyframes spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
-}
-
-@keyframes vinylSpinCCW {
-    from { transform: rotate(360deg); }
-    to { transform: rotate(0deg); }
 }
 
 /* 2-A. 배경 가로 전체를 가로지르는 실버·퍼플 사운드웨이브 곡선 (SVG) */
@@ -231,7 +201,6 @@ body:has(.track-card:hover) .bg-vinyl {
     height: 340px;
     transform: translateY(-50%);
     filter: blur(0.6px);
-    transition: opacity 0.45s ease;
 }
 
 .c1 { animation: waveGlide1 11s ease-in-out infinite alternate; }
@@ -281,7 +250,7 @@ body:has(.track-card:hover) .bg-vinyl {
 .spectrum-equalizer span:nth-child(5n) { animation-duration: 2.8s; animation-delay: 0.4s; }
 
 body:has(.track-card:hover) .spectrum-equalizer {
-    opacity: 0.42;
+    opacity: 0.4;
 }
 
 @keyframes eqHeavyFlow {
@@ -290,7 +259,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
     100% { height: 28px; opacity: 0.6; }
 }
 
-/* 3. 부유하는 반투명 유리 링 & 원형 음파 파동(Pulse) */
+/* 3. 부유하는 유리 링 & 음파 파동(Pulse) */
 .glass-ring {
     position: absolute;
     border-radius: 50%;
@@ -374,7 +343,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
 }
 
 /* ==========================================================================
-   3. 전체 레이아웃 컨테이너 (gap: 24px 입체 배치)
+   3. 전체 레이아웃 컨테이너 (gap: 26px 입체 배치)
    ========================================================================== */
 .container {
     position: relative;
@@ -418,17 +387,17 @@ body:has(.track-card:hover) .spectrum-equalizer {
 }
 
 /* ==========================================================================
-   5. 메인 트랙 섹션 (<section> & gap: 24px)
+   5. 메인 트랙 섹션 (<section> & gap: 26px)
    ========================================================================== */
 .playlist-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 26px;
     width: 100%;
 }
 
 /* ==========================================================================
-   6. 개별 곡 소개 카드 (<article>) — 몽환적 블러 & 묵직한 오디오 카드
+   6. 개별 곡 소개 카드 (<article>) — 컬러 앨범 커버 & 회전 LP 디스크 카드
    ========================================================================== */
 .track-card {
     display: flex;
@@ -437,7 +406,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--card-border);
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 24px;
     box-shadow: 
         0 18px 40px rgba(0, 0, 0, 0.55),
@@ -446,7 +415,6 @@ body:has(.track-card:hover) .spectrum-equalizer {
         inset 0 1px 0 rgba(226, 232, 240, 0.08);
     transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* 안개 속에서 초점이 맞듯 서서히 선명해지는 focus-in 등장 */
     opacity: 0;
     animation: focusIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -458,12 +426,12 @@ body:has(.track-card:hover) .spectrum-equalizer {
 /* 카드 호버 시 부드럽게 떠오르며 딥 블루·바이올렛 네온 빛이 깊어짐 */
 .track-card:hover {
     transform: translateY(-6px) scale(1.015);
-    border-color: rgba(139, 92, 246, 0.48);
+    border-color: rgba(139, 92, 246, 0.5);
     box-shadow: 
         0 24px 48px rgba(0, 0, 0, 0.68),
-        0 0 34px rgba(96, 165, 250, 0.24),
-        0 0 46px rgba(139, 92, 246, 0.24),
-        inset 0 1px 0 rgba(226, 232, 240, 0.16);
+        0 0 36px rgba(96, 165, 250, 0.26),
+        0 0 48px rgba(139, 92, 246, 0.26),
+        inset 0 1px 0 rgba(226, 232, 240, 0.18);
 }
 
 /* 상단 모노스페이스 트랙 정보 */
@@ -471,7 +439,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     letter-spacing: 0.08em;
@@ -486,64 +454,140 @@ body:has(.track-card:hover) .spectrum-equalizer {
     padding: 2px 8px;
     border-radius: 999px;
     background: rgba(96, 165, 250, 0.08);
-    border: 1px solid rgba(96, 165, 250, 0.22);
+    border: 1px solid rgba(96, 165, 250, 0.24);
 }
 
 /* ==========================================================================
-   7. 무채색 모션 블러 아트워크 박스
+   7. 컬러 앨범 커버 & 재킷 옆으로 튀어나와 360도 회전하는 LP 디스크
    ========================================================================== */
-.artwork-frame {
+.vinyl-showcase {
     position: relative;
-    display: block;
+    display: flex;
+    align-items: center;
     width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: 12px;
-    overflow: hidden;
+    height: 132px;
     margin-bottom: 18px;
-    border: 1px solid rgba(226, 232, 240, 0.12);
     text-decoration: none;
 }
 
-/* 이미지가 없을 때도 무채색 모션 블러 잔상이 살아있는 추상 그라데이션 아트 */
-.abstract-blur-art {
-    position: absolute;
-    inset: 0;
-    filter: grayscale(100%) contrast(120%) blur(0.5px);
-}
-
-.art-grad-1 {
-    background: linear-gradient(125deg, #0f111a 0%, #475569 38%, #090a0f 68%, #94a3b8 100%);
-}
-.art-grad-2 {
-    background: linear-gradient(145deg, #1e293b 0%, #090a0f 45%, #64748b 78%, #0f111a 100%);
-}
-.art-grad-3 {
-    background: linear-gradient(110deg, #090a0f 0%, #64748b 32%, #1e293b 65%, #cbd5e1 100%);
-}
-
-.artwork-frame img {
+/* 정사각형 컬러 앨범 재킷 (linear-gradient + conic-gradient 조합) */
+.album-jacket {
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    width: 132px;
+    height: 132px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 곡 1: 시안-바이올렛 그라데이션 아트워크 */
+.jacket-cyan-violet {
+    background: 
+        linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(139, 92, 246, 0.55)),
+        conic-gradient(from 45deg at 50% 50%, #0ea5e9, #8b5cf6, #38bdf8, #312e81, #0ea5e9);
+}
+
+/* 곡 2: 딥블루-마젠타 그라데이션 아트워크 */
+.jacket-blue-magenta {
+    background: 
+        linear-gradient(135deg, rgba(37, 99, 235, 0.5), rgba(236, 72, 153, 0.55)),
+        conic-gradient(from 135deg at 50% 50%, #1d4ed8, #ec4899, #6366f1, #831843, #1d4ed8);
+}
+
+/* 곡 3: 실버-에메랄드 그라데이션 아트워크 */
+.jacket-silver-emerald {
+    background: 
+        linear-gradient(135deg, rgba(226, 232, 240, 0.35), rgba(16, 185, 129, 0.55)),
+        conic-gradient(from 225deg at 50% 50%, #cbd5e1, #10b981, #0f766e, #475569, #cbd5e1);
+}
+
+.album-jacket img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    filter: grayscale(100%) contrast(120%) blur(0.5px);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    opacity: 0.92;
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 몽환적인 빛 번짐 레이어 */
-.blur-sheen {
+/* 재킷 옆으로 절반쯤 걸쳐 나와 있는 LP 슬라이드 컨테이너 */
+.vinyl-slide {
     position: absolute;
-    inset: 0;
-    z-index: 2;
-    background: radial-gradient(circle at 30% 30%, rgba(226, 232, 240, 0.16), transparent 65%);
-    pointer-events: none;
+    left: 68px; /* 132px 재킷에서 절반쯤 오른쪽으로 튀어나옴 */
+    z-index: 1;
+    width: 122px;
+    height: 122px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.track-card:hover .artwork-frame img {
+/* 실제로 360도 빙글빙글 회전하는 검은색 바이닐(LP) 레코드판 */
+.spinning-record {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        /* 중앙 스핀들 구멍 & 흰색 테두리 링 */
+        radial-gradient(circle, #090a0f 11%, rgba(255, 255, 255, 0.45) 12%, rgba(255, 255, 255, 0.45) 13.5%, transparent 14%),
+        /* 바이닐 레코드판 빛 반사광 (회전하는 느낌이 직관적으로 보이도록) */
+        conic-gradient(from 20deg, transparent 0deg, rgba(255, 255, 255, 0.16) 35deg, transparent 70deg, transparent 180deg, rgba(255, 255, 255, 0.14) 215deg, transparent 250deg),
+        /* 미세한 레코드 홈(Groove) 결 */
+        repeating-radial-gradient(circle, rgba(255, 255, 255, 0.06) 0px, rgba(255, 255, 255, 0.06) 1.5px, transparent 2.5px, transparent 5px),
+        /* 딥 블랙 바이닐 판 베이스 */
+        radial-gradient(circle, #18181b 0%, #050507 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
+    animation: spin 8s linear infinite;
+}
+
+/* LP판 중앙 포인트 컬러 라벨 */
+.spinning-record::after {
+    content: "";
+    position: absolute;
+    inset: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    /* 중앙 구멍 뚫기 */
+    mask-image: radial-gradient(circle, transparent 24%, black 26%);
+    -webkit-mask-image: radial-gradient(circle, transparent 24%, black 26%);
+}
+
+.label-cyan-violet::after {
+    background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+}
+
+.label-blue-magenta::after {
+    background: linear-gradient(135deg, #3b82f6, #ec4899);
+}
+
+.label-silver-emerald::after {
+    background: linear-gradient(135deg, #e2e8f0, #10b981);
+}
+
+/* 카드 호버 시: LP 디스크가 재킷 바깥으로 살짝 더 밀려 나오며 회전 속도가 빨라짐 */
+.track-card:hover .vinyl-slide {
+    transform: translateX(26px);
+}
+
+.track-card:hover .spinning-record {
+    animation-duration: 3s;
+    box-shadow: 0 12px 28px rgba(96, 165, 250, 0.25);
+}
+
+/* 카드 호버 시: 컬러 앨범 커버의 색감이 더욱 선명하게 빛남 */
+.track-card:hover .album-jacket {
+    filter: saturate(1.25) brightness(1.1);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 14px 32px rgba(96, 165, 250, 0.28);
+}
+
+.track-card:hover .album-jacket img {
+    opacity: 1;
     transform: scale(1.04);
-    filter: grayscale(85%) contrast(125%) blur(0px);
 }
 
 /* ==========================================================================
@@ -627,7 +671,6 @@ body:has(.track-card:hover) .spectrum-equalizer {
     gap: 12px;
 }
 
-/* 미니멀한 LOW · MID · HIGH 주파수 막대 그래프 */
 .freq-bars {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -665,14 +708,12 @@ body:has(.track-card:hover) .spectrum-equalizer {
     transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
 }
 
-/* 카드 호버 시 내부 주파수 게이지가 부드럽게 반응 */
 .track-card:hover .bar-val {
     width: 100%;
     opacity: 1;
     box-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
 }
 
-/* 재생 프로그레스 바 & 시간 링크 */
 .player-bar-link {
     display: flex;
     flex-direction: column;
