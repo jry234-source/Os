@@ -11,9 +11,20 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- 배경의 몽환적인 네온 빛망울(가로등/클럽 잔상) 효과 -->
-    <div class="ambient-light light-blue"></div>
-    <div class="ambient-light light-violet"></div>
+    <!-- [배경 효과 영역] 고정된 배경 레이어 (z-index: -1) -->
+    <div class="background-stage" aria-hidden="true">
+        <!-- 1. 느리게 유영하는 3개의 오로라/조명 오브(Orb) -->
+        <div class="ambient-orb orb-blue"></div>
+        <div class="ambient-orb orb-violet"></div>
+        <div class="ambient-orb orb-indigo"></div>
+
+        <!-- 2. 중앙에서 심장 박동처럼 느리게 퍼지는 원형 파동(Pulse) -->
+        <div class="beat-pulse"></div>
+
+        <!-- 3. 차가운 밤공기의 입자감을 살리는 미세한 노이즈/그레인 오버레이 -->
+        <div class="noise-overlay"></div>
+    </div>
+
 
     <!-- 전체 레이아웃을 감싸는 컨테이너 -->
     <div class="container">
