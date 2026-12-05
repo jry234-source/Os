@@ -11,75 +11,129 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- [배경 레이어 1] 다채로운 오로라 빛망울 (z-index: -2) -->
-    <div class="aurora-stage" aria-hidden="true">
+    <!-- ======================================================================
+         [배경 레이어 1] 다층 오로라 & 클럽 스포트라이트 빔 (z-index: -4)
+         ====================================================================== -->
+    <div class="bg-layer-1" aria-hidden="true">
         <div class="aurora-orb orb-cyan"></div>
-        <div class="aurora-orb orb-violet"></div>
+        <div class="aurora-orb orb-purple"></div>
         <div class="aurora-orb orb-magenta"></div>
         <div class="aurora-orb orb-mint"></div>
+
+        <!-- 위에서 아래로 비스듬히 쏟아지는 반투명 클럽 스포트라이트 빔 -->
+        <div class="spotlight-beam beam-1"></div>
+        <div class="spotlight-beam beam-2"></div>
+        <div class="spotlight-beam beam-3"></div>
     </div>
 
-    <!-- [배경 레이어 2] 음악 & 밤 산책 테마의 CSS/SVG 감성 오브제 (z-index: -1) -->
-    <div class="scenic-objects" aria-hidden="true">
-        <!-- 1. 우측 하단 모서리에 걸쳐 30초 주기로 느리게 회전하는 거대 LP 레코드 실루엣 -->
-        <div class="giant-vinyl"></div>
+    <!-- ======================================================================
+         [배경 레이어 2] 3D 원근감 네온 그리드 플로어 & 천장 라인 (z-index: -3)
+         ====================================================================== -->
+    <div class="bg-layer-2" aria-hidden="true">
+        <div class="perspective-grid grid-ceiling"></div>
+        <div class="perspective-grid grid-floor"></div>
+    </div>
 
-        <!-- 2. 중앙 배경의 심야 라운지 네온 아치(Arch) 창문 프레임 -->
-        <div class="neon-arch"></div>
+    <!-- ======================================================================
+         [배경 레이어 3] 화면 곳곳을 채우는 음악 & 라운지 오브제 (z-index: -2)
+         ====================================================================== -->
+    <div class="bg-layer-3" aria-hidden="true">
+        <!-- 1. 좌측 상단 & 우측 하단 다중 회전 바이닐(LP) 레코드 클러스터 -->
+        <div class="vinyl-cluster cluster-top-left">
+            <div class="bg-vinyl vinyl-lg"></div>
+            <div class="bg-vinyl vinyl-sm"></div>
+        </div>
+        <div class="vinyl-cluster cluster-bottom-right">
+            <div class="bg-vinyl vinyl-xl"></div>
+            <div class="bg-vinyl vinyl-md"></div>
+            <div class="bg-vinyl vinyl-xs"></div>
+        </div>
 
-        <!-- 3. 밤공기 속을 흐르는 멜로디처럼 느리게 일렁이는 사운드웨이브 리본 라인 -->
-        <svg class="soundwave-svg" viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <!-- 2. 부유하는 3D 유리 프리즘, 토러스 링, 음파 펄스, 스피커 콘 기하학 도형 (7종) -->
+        <div class="float-obj glass-sphere obj-1"></div>
+        <div class="float-obj neon-torus obj-2"></div>
+        <div class="float-obj glass-prism obj-3"></div>
+        <div class="float-obj speaker-cone obj-4"></div>
+        <div class="float-obj pulse-ring obj-5"></div>
+        <div class="float-obj glass-sphere obj-6"></div>
+        <div class="float-obj neon-torus obj-7"></div>
+
+        <!-- 3-A. 화면 전체를 가로지르는 다중 오로라 사운드웨이브 리본 (SVG 4겹) -->
+        <svg class="soundwave-ribbon" viewBox="0 0 1440 420" preserveAspectRatio="none">
             <defs>
-                <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <linearGradient id="ribbonCyanPurple" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
-                    <stop offset="30%" stop-color="#5ce1e6" stop-opacity="0.35" />
-                    <stop offset="70%" stop-color="#a855f7" stop-opacity="0.35" />
+                    <stop offset="25%" stop-color="#38bdf8" stop-opacity="0.4" />
+                    <stop offset="65%" stop-color="#a855f7" stop-opacity="0.4" />
                     <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
                 </linearGradient>
-                <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <linearGradient id="ribbonMintPink" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0" />
-                    <stop offset="40%" stop-color="#c084fc" stop-opacity="0.25" />
-                    <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.28" />
+                    <stop offset="35%" stop-color="#2dd4bf" stop-opacity="0.32" />
+                    <stop offset="75%" stop-color="#ec4899" stop-opacity="0.35" />
                     <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
                 </linearGradient>
             </defs>
-            <path class="wave-line wave-1" d="M-100,220 C260,110 520,330 860,200 C1150,90 1320,270 1560,180" fill="none" stroke="url(#waveGrad1)" stroke-width="1.5" />
-            <path class="wave-line wave-2" d="M-100,250 C310,340 610,120 940,240 C1210,330 1360,150 1560,230" fill="none" stroke="url(#waveGrad2)" stroke-width="1.2" />
-            <path class="wave-line wave-3" d="M-100,190 C220,280 580,150 900,260 C1180,350 1350,190 1560,210" fill="none" stroke="url(#waveGrad1)" stroke-width="0.9" />
+            <path class="wave-path w-1" d="M-120,210 C220,80 540,340 880,190 C1160,70 1340,290 1580,180" fill="none" stroke="url(#ribbonCyanPurple)" stroke-width="1.8" />
+            <path class="wave-path w-2" d="M-120,240 C290,350 620,100 960,230 C1230,330 1380,130 1580,220" fill="none" stroke="url(#ribbonMintPink)" stroke-width="1.4" />
+            <path class="wave-path w-3" d="M-120,180 C250,290 590,140 910,260 C1200,360 1360,170 1580,200" fill="none" stroke="url(#ribbonCyanPurple)" stroke-width="1" />
+            <path class="wave-path w-4" d="M-120,270 C340,160 660,310 1000,170 C1260,70 1400,250 1580,240" fill="none" stroke="url(#ribbonMintPink)" stroke-width="0.9" />
         </svg>
+
+        <!-- 3-B. 화면 최하단 오디오 이퀄라이저 바 (Audio Visualizer Bars) -->
+        <div class="bottom-equalizer">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
     </div>
 
-    <!-- 전체 레이아웃 컨테이너 -->
+    <!-- ======================================================================
+         [배경 레이어 4] 동심원 네온 아치 터널 & 비네팅 (z-index: -1)
+         ====================================================================== -->
+    <div class="bg-layer-4" aria-hidden="true">
+        <div class="arch-tunnel">
+            <div class="arch-ring ring-1"></div>
+            <div class="arch-ring ring-2"></div>
+            <div class="arch-ring ring-3"></div>
+        </div>
+        <div class="vignette-overlay"></div>
+    </div>
+
+    <!-- ======================================================================
+         [전경 콘텐츠] 플레이리스트 카드 영역 (z-index: 1)
+         ====================================================================== -->
     <div class="container">
         
-        <!-- 1. 헤더 영역: 타이틀과 서사적 서브 카피 -->
+        <!-- 1. 헤더 영역 -->
         <header class="playlist-header">
             <span class="header-badge">LATE NIGHT LOUNGE &middot; CURATED</span>
             <h1>Midnight Walk</h1>
             <p class="header-subcopy">추운 밤, 이어폰 속 나만의 작은 라운지</p>
         </header>
 
-        <!-- 2. 메인 영역: <section>으로 감싸고 각 트랙을 <article>로 분리 -->
+        <!-- 2. 메인 영역: 3개의 독립 트랙 카드 -->
         <section class="playlist-tracks" aria-label="추천 플레이리스트 트랙 목록">
 
             <!-- ================= TRACK 01: 노엘 - 영원히 ================= -->
             <article class="track-card">
-                <!-- 카드 상단: 트랙 번호, 타임스탬프 & 무드 뱃지 -->
                 <div class="card-top-meta">
                     <span class="track-time">TRACK 01 &middot; 02:30 AM</span>
                     <span class="mood-badge badge-cyan">#MelodicHipHop</span>
                 </div>
 
-                <!-- 감각적인 앨범 아트 & LP 바이닐 디스크 썸네일 -->
                 <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="artwork-wrapper" title="YouTube에서 영원히 듣기">
-                    <!-- CSS 추상 그라데이션 & LP판 아트워크 -->
                     <div class="vinyl-disc disc-1"></div>
                     <div class="album-cover art-1">
                         <img src="song1.jpg" alt="노엘 - 영원히 앨범 커버" onerror="this.style.display='none'">
                     </div>
                 </a>
 
-                <!-- 곡 타이틀 및 아티스트 -->
                 <div class="track-title-group">
                     <h2 class="song-title">영원히</h2>
                     <p class="artist-name">노엘 (NO:EL)</p>
@@ -87,7 +141,6 @@
 
                 <div class="prism-divider"></div>
 
-                <!-- 곡 소개 & 감상평 -->
                 <div class="track-descriptions">
                     <div class="song-intro">
                         <h3>About Track</h3>
@@ -104,7 +157,6 @@
                     </div>
                 </div>
 
-                <!-- 하단 에디토리얼 뮤직 플레이어 바 -->
                 <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="mini-player" aria-label="YouTube에서 영원히 재생">
                     <div class="progress-track">
                         <div class="progress-fill" style="width: 44%;"></div>
@@ -214,7 +266,7 @@
 
         </section>
 
-        <!-- 3. 푸터 영역: 극도로 미니멀한 마무리 -->
+        <!-- 3. 푸터 영역 -->
         <footer class="playlist-footer">
             <p>Late Night Playlist &middot; Curated for Cold Walks</p>
         </footer>
