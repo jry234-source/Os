@@ -3,272 +3,292 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Midnight Walk | 내 인생의 명곡 PLAYLIST</title>
-    <!-- 모던 산세리프 폰트 (Pretendard & Inter) 연결 -->
+    <title>MIDNIGHT FREQUENCY // 무채색 밤을 채우는 깊은 울림</title>
+    <!-- 모던 산세리프(Pretendard, Inter) & 깔끔한 모노스페이스(JetBrains Mono) -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
-    <!-- style.css 파일 연결 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- ======================================================================
-         [배경 레이어 1] 다층 오로라 & 클럽 스포트라이트 빔 (z-index: -4)
+         [배경 레이어 1] 역동적인 네온 & 모션 블러 라이트 + 필름 그레인 (z-index: -3)
          ====================================================================== -->
-    <div class="bg-layer-1" aria-hidden="true">
-        <div class="aurora-orb orb-cyan"></div>
-        <div class="aurora-orb orb-purple"></div>
-        <div class="aurora-orb orb-magenta"></div>
-        <div class="aurora-orb orb-mint"></div>
+    <div class="ambient-light-stage" aria-hidden="true">
+        <!-- 차분한 슬레이트 블루, 딥 바이올렛, 스모키 라벤더 빛망울 -->
+        <div class="nebula-orb orb-slate"></div>
+        <div class="nebula-orb orb-violet"></div>
+        <div class="nebula-orb orb-lavender"></div>
 
-        <!-- 위에서 아래로 비스듬히 쏟아지는 반투명 클럽 스포트라이트 빔 -->
-        <div class="spotlight-beam beam-1"></div>
-        <div class="spotlight-beam beam-2"></div>
-        <div class="spotlight-beam beam-3"></div>
+        <!-- 순백색 모션 블러 플래시 잔상 빛 번짐 -->
+        <div class="motion-flash flash-1"></div>
+        <div class="motion-flash flash-2"></div>
+
+        <!-- 미세한 필름 그레인 질감 -->
+        <div class="film-grain"></div>
     </div>
 
     <!-- ======================================================================
-         [배경 레이어 2] 3D 원근감 네온 그리드 플로어 & 천장 라인 (z-index: -3)
+         [배경 레이어 2] 화면을 꽉 채우는 음악 오브제 레이어 (z-index: -2)
          ====================================================================== -->
-    <div class="bg-layer-2" aria-hidden="true">
-        <div class="perspective-grid grid-ceiling"></div>
-        <div class="perspective-grid grid-floor"></div>
-    </div>
+    <div class="sound-objects-stage" aria-hidden="true">
+        <!-- 1. 좌측 상단 & 우측 하단 다중 회전 바이닐(LP) 레코드 -->
+        <div class="bg-vinyl vinyl-top-left"></div>
+        <div class="bg-vinyl vinyl-top-left-sub"></div>
+        <div class="bg-vinyl vinyl-bottom-right"></div>
+        <div class="bg-vinyl vinyl-bottom-right-sub"></div>
 
-    <!-- ======================================================================
-         [배경 레이어 3] 화면 곳곳을 채우는 음악 & 라운지 오브제 (z-index: -2)
-         ====================================================================== -->
-    <div class="bg-layer-3" aria-hidden="true">
-        <!-- 1. 좌측 상단 & 우측 하단 다중 회전 바이닐(LP) 레코드 클러스터 -->
-        <div class="vinyl-cluster cluster-top-left">
-            <div class="bg-vinyl vinyl-lg"></div>
-            <div class="bg-vinyl vinyl-sm"></div>
-        </div>
-        <div class="vinyl-cluster cluster-bottom-right">
-            <div class="bg-vinyl vinyl-xl"></div>
-            <div class="bg-vinyl vinyl-md"></div>
-            <div class="bg-vinyl vinyl-xs"></div>
-        </div>
-
-        <!-- 2. 부유하는 3D 유리 프리즘, 토러스 링, 음파 펄스, 스피커 콘 기하학 도형 (7종) -->
-        <div class="float-obj glass-sphere obj-1"></div>
-        <div class="float-obj neon-torus obj-2"></div>
-        <div class="float-obj glass-prism obj-3"></div>
-        <div class="float-obj speaker-cone obj-4"></div>
-        <div class="float-obj pulse-ring obj-5"></div>
-        <div class="float-obj glass-sphere obj-6"></div>
-        <div class="float-obj neon-torus obj-7"></div>
-
-        <!-- 3-A. 화면 전체를 가로지르는 다중 오로라 사운드웨이브 리본 (SVG 4겹) -->
-        <svg class="soundwave-ribbon" viewBox="0 0 1440 420" preserveAspectRatio="none">
+        <!-- 2-A. 배경 가로 전체를 부드럽게 가로지르는 실버·퍼플 사운드웨이브 곡선 (SVG) -->
+        <svg class="soundwave-svg" viewBox="0 0 1440 360" preserveAspectRatio="none">
             <defs>
-                <linearGradient id="ribbonCyanPurple" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
-                    <stop offset="25%" stop-color="#38bdf8" stop-opacity="0.4" />
-                    <stop offset="65%" stop-color="#a855f7" stop-opacity="0.4" />
-                    <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
+                <linearGradient id="waveSilverViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0" />
+                    <stop offset="28%" stop-color="#94a3b8" stop-opacity="0.32" />
+                    <stop offset="68%" stop-color="#8b5cf6" stop-opacity="0.36" />
+                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
                 </linearGradient>
-                <linearGradient id="ribbonMintPink" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0" />
-                    <stop offset="35%" stop-color="#2dd4bf" stop-opacity="0.32" />
-                    <stop offset="75%" stop-color="#ec4899" stop-opacity="0.35" />
-                    <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                <linearGradient id="waveCobaltSilver" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0" />
+                    <stop offset="35%" stop-color="#60a5fa" stop-opacity="0.26" />
+                    <stop offset="72%" stop-color="#a78bfa" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0" />
                 </linearGradient>
             </defs>
-            <path class="wave-path w-1" d="M-120,210 C220,80 540,340 880,190 C1160,70 1340,290 1580,180" fill="none" stroke="url(#ribbonCyanPurple)" stroke-width="1.8" />
-            <path class="wave-path w-2" d="M-120,240 C290,350 620,100 960,230 C1230,330 1380,130 1580,220" fill="none" stroke="url(#ribbonMintPink)" stroke-width="1.4" />
-            <path class="wave-path w-3" d="M-120,180 C250,290 590,140 910,260 C1200,360 1360,170 1580,200" fill="none" stroke="url(#ribbonCyanPurple)" stroke-width="1" />
-            <path class="wave-path w-4" d="M-120,270 C340,160 660,310 1000,170 C1260,70 1400,250 1580,240" fill="none" stroke="url(#ribbonMintPink)" stroke-width="0.9" />
+            <path class="wave-curve c1" d="M-100,190 C240,80 560,300 900,170 C1180,60 1350,250 1560,160" fill="none" stroke="url(#waveSilverViolet)" stroke-width="1.5" />
+            <path class="wave-curve c2" d="M-100,220 C310,310 620,100 960,210 C1230,300 1380,120 1560,200" fill="none" stroke="url(#waveCobaltSilver)" stroke-width="1.2" />
+            <path class="wave-curve c3" d="M-100,160 C260,260 590,120 920,230 C1200,320 1360,150 1560,180" fill="none" stroke="url(#waveSilverViolet)" stroke-width="0.9" />
         </svg>
 
-        <!-- 3-B. 화면 최하단 오디오 이퀄라이저 바 (Audio Visualizer Bars) -->
-        <div class="bottom-equalizer">
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
+        <!-- 2-B. 화면 하단 모노크롬 & 블루 네온 풀스펙트럼 이퀄라이저 바 -->
+        <div class="spectrum-equalizer">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
+
+        <!-- 3. 부유하는 반투명 유리 링 & 원형 음파 파동(Pulse) -->
+        <div class="glass-ring ring-center"></div>
+        <div class="glass-ring ring-left"></div>
+        <div class="glass-ring ring-right"></div>
+        <div class="sonic-pulse pulse-1"></div>
+        <div class="sonic-pulse pulse-2"></div>
     </div>
 
     <!-- ======================================================================
-         [배경 레이어 4] 동심원 네온 아치 터널 & 비네팅 (z-index: -1)
-         ====================================================================== -->
-    <div class="bg-layer-4" aria-hidden="true">
-        <div class="arch-tunnel">
-            <div class="arch-ring ring-1"></div>
-            <div class="arch-ring ring-2"></div>
-            <div class="arch-ring ring-3"></div>
-        </div>
-        <div class="vignette-overlay"></div>
-    </div>
-
-    <!-- ======================================================================
-         [전경 콘텐츠] 플레이리스트 카드 영역 (z-index: 1)
+         [전경 콘텐츠] 메인 레이아웃 컨테이너
          ====================================================================== -->
     <div class="container">
         
-        <!-- 1. 헤더 영역 -->
-        <header class="playlist-header">
-            <span class="header-badge">LATE NIGHT LOUNGE &middot; CURATED</span>
-            <h1>Midnight Walk</h1>
-            <p class="header-subcopy">추운 밤, 이어폰 속 나만의 작은 라운지</p>
+        <!-- 1. 헤더 영역: 차분한 타이틀과 서브 카피만 배치 -->
+        <header class="lounge-header">
+            <h1>MIDNIGHT FREQUENCY</h1>
+            <p class="header-subcopy">MIDNIGHT FREQUENCY // 무채색 밤을 채우는 깊은 울림</p>
         </header>
 
-        <!-- 2. 메인 영역: 3개의 독립 트랙 카드 -->
-        <section class="playlist-tracks" aria-label="추천 플레이리스트 트랙 목록">
+        <!-- 2. 메인 영역: <section> 안에 3개의 독립된 트랙 <article> 카드 -->
+        <section class="playlist-grid" aria-label="추천 플레이리스트">
 
             <!-- ================= TRACK 01: 노엘 - 영원히 ================= -->
             <article class="track-card">
-                <div class="card-top-meta">
-                    <span class="track-time">TRACK 01 &middot; 02:30 AM</span>
-                    <span class="mood-badge badge-cyan">#MelodicHipHop</span>
+                <div class="track-top-info">
+                    <span class="mono-meta">TRACK 01 &middot; 02:14 AM</span>
+                    <span class="mono-tag">DEEP BASS</span>
                 </div>
 
-                <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="artwork-wrapper" title="YouTube에서 영원히 듣기">
-                    <div class="vinyl-disc disc-1"></div>
-                    <div class="album-cover art-1">
-                        <img src="song1.jpg" alt="노엘 - 영원히 앨범 커버" onerror="this.style.display='none'">
-                    </div>
+                <!-- 무채색 모션 블러 아트워크 -->
+                <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="artwork-frame" title="YouTube에서 영원히 감상하기">
+                    <div class="abstract-blur-art art-grad-1"></div>
+                    <img src="song1.jpg" alt="노엘 - 영원히 앨범 커버" onerror="this.style.display='none'">
+                    <div class="blur-sheen"></div>
                 </a>
 
-                <div class="track-title-group">
+                <div class="title-block">
                     <h2 class="song-title">영원히</h2>
                     <p class="artist-name">노엘 (NO:EL)</p>
                 </div>
 
-                <div class="prism-divider"></div>
+                <div class="subtle-divider"></div>
 
-                <div class="track-descriptions">
-                    <div class="song-intro">
-                        <h3>About Track</h3>
+                <div class="description-area">
+                    <div class="text-group">
+                        <h3>ABOUT TRACK</h3>
                         <p>
                             2023년 발매된 EP 《TRIPONOEL》의 수록곡으로, 감성적인 기타 선율과 담백한 비트가 어우러진 멜로딕 힙합 트랙입니다. 자극적인 플로우보다 읊조리듯 내뱉는 톤과 서정적인 멜로디 라인이 중심을 이루며, 시간이 흘러도 변치 않기를 바라는 마음과 내면의 솔직한 감정을 담고 있습니다.
                         </p>
                     </div>
 
-                    <div class="my-opinion">
-                        <h3>My Note</h3>
+                    <div class="text-group note-highlight">
+                        <h3>MY NOTE</h3>
                         <p>
                             힙합을 평소 즐겨 듣지 않는 사람도 거부감 없이 빠져들 수 있을 만큼 멜로디가 유려하고 감성적입니다. 늦은 밤 혼자 산책하거나 생각을 정리할 때 틀어두기 좋은 아련하고 차분한 무드를 선사합니다.
                         </p>
                     </div>
                 </div>
 
-                <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="mini-player" aria-label="YouTube에서 영원히 재생">
-                    <div class="progress-track">
-                        <div class="progress-fill" style="width: 44%;"></div>
+                <!-- 카드 하단 사운드 밸런스(LOW · MID · HIGH) & 프로그레스 바 -->
+                <div class="card-audio-footer">
+                    <div class="freq-bars" aria-label="주파수 밸런스">
+                        <div class="freq-item">
+                            <span>LOW</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 88%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>MID</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 72%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>HIGH</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 62%;"></i></div>
+                        </div>
                     </div>
-                    <div class="player-controls">
-                        <span class="time-stamp">01:28 / 03:18</span>
-                        <span class="play-btn">▶ LISTEN</span>
-                    </div>
-                </a>
+
+                    <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="player-bar-link">
+                        <div class="progress-rail">
+                            <div class="progress-fill" style="width: 46%;"></div>
+                        </div>
+                        <div class="player-meta-row">
+                            <span class="mono-time">01:31 / 03:18</span>
+                            <span class="mono-action">LISTEN ↗</span>
+                        </div>
+                    </a>
+                </div>
             </article>
 
             <!-- ================= TRACK 02: 카더가든 - homesweethome ================= -->
             <article class="track-card">
-                <div class="card-top-meta">
-                    <span class="track-time">TRACK 02 &middot; 03:15 AM</span>
-                    <span class="mood-badge badge-purple">#ChillIndie</span>
+                <div class="track-top-info">
+                    <span class="mono-meta">TRACK 02 &middot; 03:08 AM</span>
+                    <span class="mono-tag">WARM MID</span>
                 </div>
 
-                <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="artwork-wrapper" title="YouTube에서 homesweethome 듣기">
-                    <div class="vinyl-disc disc-2"></div>
-                    <div class="album-cover art-2">
-                        <img src="song2.jpg" alt="카더가든 - homesweethome 앨범 커버" onerror="this.style.display='none'">
-                    </div>
+                <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="artwork-frame" title="YouTube에서 homesweethome 감상하기">
+                    <div class="abstract-blur-art art-grad-2"></div>
+                    <img src="song2.jpg" alt="카더가든 - homesweethome 앨범 커버" onerror="this.style.display='none'">
+                    <div class="blur-sheen"></div>
                 </a>
 
-                <div class="track-title-group">
+                <div class="title-block">
                     <h2 class="song-title">homesweethome</h2>
                     <p class="artist-name">카더가든 (Car, the garden)</p>
                 </div>
 
-                <div class="prism-divider"></div>
+                <div class="subtle-divider"></div>
 
-                <div class="track-descriptions">
-                    <div class="song-intro">
-                        <h3>About Track</h3>
+                <div class="description-area">
+                    <div class="text-group">
+                        <h3>ABOUT TRACK</h3>
                         <p>
                             2017년 발매된 정규 1집 《APARTMENT》의 타이틀곡입니다. 하루를 마치고 텅 빈 집에 돌아왔을 때 밀려오는 공허함과 외로움, 그리고 따뜻한 온기를 그리워하는 마음을 담았습니다. 담담하게 시작해 후반부로 갈수록 폭발하듯 터져 나오는 카더가든 특유의 허스키하고 깊은 음색과 밴드 사운드가 압권입니다.
                         </p>
                     </div>
 
-                    <div class="my-opinion">
-                        <h3>My Note</h3>
+                    <div class="text-group note-highlight">
+                        <h3>MY NOTE</h3>
                         <p>
                             'Home Sweet Home'이라는 달콤한 제목과 달리, 지친 일상 끝에 마주하는 씁쓸한 고독을 역설적으로 그려내어 깊은 여운과 위로를 줍니다. 밤늦게 귀가하는 길에 들으면 누구나 한 번쯤 겪었을 감정을 정확히 건드려 주어 공감대를 형성하기 좋습니다.
                         </p>
                     </div>
                 </div>
 
-                <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="mini-player" aria-label="YouTube에서 homesweethome 재생">
-                    <div class="progress-track">
-                        <div class="progress-fill" style="width: 62%;"></div>
+                <div class="card-audio-footer">
+                    <div class="freq-bars" aria-label="주파수 밸런스">
+                        <div class="freq-item">
+                            <span>LOW</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 75%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>MID</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 92%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>HIGH</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 78%;"></i></div>
+                        </div>
                     </div>
-                    <div class="player-controls">
-                        <span class="time-stamp">02:41 / 04:19</span>
-                        <span class="play-btn">▶ LISTEN</span>
-                    </div>
-                </a>
+
+                    <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="player-bar-link">
+                        <div class="progress-rail">
+                            <div class="progress-fill" style="width: 64%;"></div>
+                        </div>
+                        <div class="player-meta-row">
+                            <span class="mono-time">02:45 / 04:19</span>
+                            <span class="mono-action">LISTEN ↗</span>
+                        </div>
+                    </a>
+                </div>
             </article>
 
             <!-- ================= TRACK 03: A$AP Rocky - Am I Dreaming ================= -->
             <article class="track-card">
-                <div class="card-top-meta">
-                    <span class="track-time">TRACK 03 &middot; 04:05 AM</span>
-                    <span class="mood-badge badge-pink">#DreamyR&amp;B</span>
+                <div class="track-top-info">
+                    <span class="mono-meta">TRACK 03 &middot; 04:12 AM</span>
+                    <span class="mono-tag">SUBWOOFER</span>
                 </div>
 
-                <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="artwork-wrapper" title="YouTube에서 Am I Dreaming 듣기">
-                    <div class="vinyl-disc disc-3"></div>
-                    <div class="album-cover art-3">
-                        <img src="song3.jpg" alt="A$AP Rocky - Am I Dreaming 앨범 커버" onerror="this.style.display='none'">
-                    </div>
+                <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="artwork-frame" title="YouTube에서 Am I Dreaming 감상하기">
+                    <div class="abstract-blur-art art-grad-3"></div>
+                    <img src="song3.jpg" alt="A$AP Rocky - Am I Dreaming 앨범 커버" onerror="this.style.display='none'">
+                    <div class="blur-sheen"></div>
                 </a>
 
-                <div class="track-title-group">
+                <div class="title-block">
                     <h2 class="song-title">Am I Dreaming</h2>
                     <p class="artist-name">A$AP Rocky</p>
                 </div>
 
-                <div class="prism-divider"></div>
+                <div class="subtle-divider"></div>
 
-                <div class="track-descriptions">
-                    <div class="song-intro">
-                        <h3>About Track</h3>
+                <div class="description-area">
+                    <div class="text-group">
+                        <h3>ABOUT TRACK</h3>
                         <p>
                             프로듀서 메트로 부민(Metro Boomin)의 웅장한 현악기 편곡 위에 신예 보컬 로이지(Roisee)의 몽환적이고 아련한 목소리, 그리고 에이셉 라키(A$AP Rocky)의 묵직하면서도 절제된 랩이 완벽한 조화를 이룹니다. 꿈을 쫓는 과정에서의 외로움과 그럼에도 포기하지 않고 앞으로 나아가겠다는 다짐을 담았습니다.
                         </p>
                     </div>
 
-                    <div class="my-opinion">
-                        <h3>My Note</h3>
+                    <div class="text-group note-highlight">
+                        <h3>MY NOTE</h3>
                         <p>
                             클래식한 스트링 사운드와 힙합 비트가 결합해 한 편의 영화를 보는 듯한 벅찬 감동과 압도적인 스케일을 전달합니다. 무언가에 도전하며 지쳐 있거나 동기부여가 필요한 친구에게 건네면, 몽환적인 분위기 속에서 강한 울림과 에너지를 선물할 수 있는 곡입니다.
                         </p>
                     </div>
                 </div>
 
-                <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="mini-player" aria-label="YouTube에서 Am I Dreaming 재생">
-                    <div class="progress-track">
-                        <div class="progress-fill" style="width: 53%;"></div>
+                <div class="card-audio-footer">
+                    <div class="freq-bars" aria-label="주파수 밸런스">
+                        <div class="freq-item">
+                            <span>LOW</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 95%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>MID</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 80%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>HIGH</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 86%;"></i></div>
+                        </div>
                     </div>
-                    <div class="player-controls">
-                        <span class="time-stamp">02:14 / 04:16</span>
-                        <span class="play-btn">▶ LISTEN</span>
-                    </div>
-                </a>
+
+                    <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="player-bar-link">
+                        <div class="progress-rail">
+                            <div class="progress-fill" style="width: 52%;"></div>
+                        </div>
+                        <div class="player-meta-row">
+                            <span class="mono-time">02:12 / 04:16</span>
+                            <span class="mono-action">LISTEN ↗</span>
+                        </div>
+                    </a>
+                </div>
             </article>
 
         </section>
 
-        <!-- 3. 푸터 영역 -->
-        <footer class="playlist-footer">
-            <p>Late Night Playlist &middot; Curated for Cold Walks</p>
+        <!-- 3. 푸터 영역: 작고 희미한 텍스트 한 줄 -->
+        <footer class="lounge-footer">
+            <p>MONOCHROME SOUND ARCHIVE &middot; LATE NIGHT WALK</p>
         </footer>
 
     </div>
