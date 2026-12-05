@@ -48,17 +48,16 @@ body {
 }
 
 /* ==========================================================================
-   2. 다채로운 오로라 빛망울 & 밤공기 입자/그리드 배경
+   2-A. 배경 레이어 1: 다채로운 유영 빛망울 (z-index: -2)
    ========================================================================== */
-.background-stage {
+.aurora-stage {
     position: fixed;
     inset: 0;
-    z-index: -1;
+    z-index: -2;
     overflow: hidden;
     pointer-events: none;
 }
 
-/* 4가지 색상의 유영하는 오로라 빛망울 (Multi-color Aurora Orbs) */
 .aurora-orb {
     position: absolute;
     border-radius: 50%;
@@ -103,35 +102,6 @@ body {
     animation: driftMint 23s ease-in-out infinite alternate;
 }
 
-/* 희미한 원근감 격자(Grid) 라인 */
-.ambient-grid {
-    position: absolute;
-    inset: 0;
-    background-image: 
-        linear-gradient(to right, rgba(92, 225, 230, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(192, 132, 252, 0.03) 1px, transparent 1px);
-    background-size: 56px 56px;
-    /* 가장자리로 갈수록 자연스럽게 흐려지는 원근 마스크 */
-    mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 25%, transparent 80%);
-    -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 25%, transparent 80%);
-}
-
-/* 밤공기 속 천천히 떠다니는 미세한 빛 입자(Particles) */
-.ambient-particles {
-    position: absolute;
-    inset: -100px;
-    background-image: 
-        radial-gradient(1.5px 1.5px at 15% 25%, rgba(92, 225, 230, 0.45), transparent),
-        radial-gradient(1px 1px at 35% 65%, rgba(244, 114, 182, 0.4), transparent),
-        radial-gradient(1.5px 1.5px at 55% 20%, rgba(241, 245, 249, 0.35), transparent),
-        radial-gradient(1px 1px at 75% 80%, rgba(192, 132, 252, 0.45), transparent),
-        radial-gradient(1.5px 1.5px at 88% 35%, rgba(45, 212, 191, 0.4), transparent),
-        radial-gradient(1px 1px at 22% 85%, rgba(241, 245, 249, 0.3), transparent),
-        radial-gradient(1.5px 1.5px at 65% 50%, rgba(92, 225, 230, 0.35), transparent);
-    background-size: 380px 380px;
-    animation: floatParticles 28s linear infinite;
-}
-
 @keyframes driftCyan {
     0% { transform: translate(0, 0) scale(1); }
     50% { transform: translate(140px, 90px) scale(1.15); }
@@ -156,9 +126,133 @@ body {
     100% { transform: translate(-40px, -140px) scale(1.12); }
 }
 
-@keyframes floatParticles {
-    0% { transform: translateY(0) translateX(0); }
-    100% { transform: translateY(-190px) translateX(60px); }
+/* ==========================================================================
+   2-B. 배경 레이어 2: 감성 CSS 오브제 (거대 LP판, 네온 아치, 사운드웨이브)
+   ========================================================================== */
+.scenic-objects {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* [오브제 1] 거대한 반투명 바이닐(LP) 레코드 실루엣 (30초 주기 느린 회전) */
+.giant-vinyl {
+    position: absolute;
+    right: -240px;
+    bottom: -240px;
+    width: 720px;
+    height: 720px;
+    border-radius: 50%;
+    opacity: 0.065; /* 아주 연하고 고급스러운 레코드 홈 질감 */
+    background:
+        /* 중앙 스핀들 홀과 라벨 링 */
+        radial-gradient(circle, transparent 10%, rgba(92, 225, 230, 0.8) 10.5%, rgba(92, 225, 230, 0.8) 11%, transparent 11.5%),
+        radial-gradient(circle, rgba(192, 132, 252, 0.45) 0%, rgba(92, 225, 230, 0.25) 22%, transparent 22.5%),
+        /* 미세한 LP 레코드 홈(Groove) 결 */
+        repeating-radial-gradient(
+            circle,
+            rgba(255, 255, 255, 0.5) 0px,
+            rgba(255, 255, 255, 0.5) 1px,
+            transparent 2px,
+            transparent 7px
+        );
+    border: 1px solid rgba(92, 225, 230, 0.4);
+    animation: spinVinylSlow 30s linear infinite;
+}
+
+/* LP판 위에 비스듬히 맺히는 빛 반사광 (회전 시 은은한 입체감 부여) */
+.giant-vinyl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 30deg,
+        transparent 0deg,
+        rgba(92, 225, 230, 0.35) 35deg,
+        transparent 75deg,
+        transparent 180deg,
+        rgba(192, 132, 252, 0.35) 215deg,
+        transparent 255deg
+    );
+}
+
+@keyframes spinVinylSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* [오브제 2] 흐릿한 심야 라운지 네온 아치(Arch) 프레임 */
+.neon-arch {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(860px, 90vw);
+    height: min(640px, 82vh);
+    /* 상단은 둥근 아치형 창문, 하단은 직선으로 떨어지는 라운지 윈도우 실루엣 */
+    border-radius: 430px 430px 24px 24px;
+    border: 1px solid rgba(92, 225, 230, 0.12);
+    box-shadow: 
+        0 0 60px rgba(92, 225, 230, 0.04),
+        inset 0 0 50px rgba(192, 132, 252, 0.04);
+    /* 아래쪽으로 갈수록 어둠 속으로 자연스럽게 스며들도록 페이드 처리 */
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, transparent 98%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, transparent 98%);
+}
+
+/* 아치 안쪽 이중 얇은 링 디테일 */
+.neon-arch::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: 412px 412px 18px 18px;
+    border: 1px solid rgba(192, 132, 252, 0.08);
+}
+
+/* [오브제 3] 물결치는 사운드웨이브(Soundwave) 리본 라인 */
+.soundwave-svg {
+    position: absolute;
+    top: 50%;
+    left: -5%;
+    width: 110%;
+    height: 360px;
+    transform: translateY(-50%);
+    filter: blur(1px);
+    opacity: 0.85;
+}
+
+.wave-line {
+    transform-origin: center;
+}
+
+.wave-1 {
+    animation: waveFlow1 12s ease-in-out infinite alternate;
+}
+
+.wave-2 {
+    animation: waveFlow2 15s ease-in-out infinite alternate;
+}
+
+.wave-3 {
+    animation: waveFlow3 18s ease-in-out infinite alternate;
+}
+
+@keyframes waveFlow1 {
+    0% { transform: translateX(-25px) scaleY(0.92); }
+    100% { transform: translateX(25px) scaleY(1.12); }
+}
+
+@keyframes waveFlow2 {
+    0% { transform: translateX(30px) scaleY(1.1); }
+    100% { transform: translateX(-30px) scaleY(0.88); }
+}
+
+@keyframes waveFlow3 {
+    0% { transform: translateX(-15px) translateY(8px) scaleY(0.95); }
+    100% { transform: translateX(20px) translateY(-8px) scaleY(1.08); }
 }
 
 /* ==========================================================================
@@ -202,7 +296,6 @@ body {
     font-size: 3.1rem;
     font-weight: 300;
     letter-spacing: 0.08em;
-    /* 홀로그램 네온 그라데이션 텍스트 */
     background: linear-gradient(120deg, var(--text-ice) 20%, var(--ice-cyan) 60%, var(--lavender-purple) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -246,7 +339,6 @@ body {
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
     transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* 순차적 등장 애니메이션 */
     opacity: 0;
     animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -255,7 +347,6 @@ body {
 .track-card:nth-child(2) { animation-delay: 0.3s; }
 .track-card:nth-child(3) { animation-delay: 0.45s; }
 
-/* 카드 상단 모서리에 시안~퍼플~핑크로 이어지는 미세한 하이라이트 라인 */
 .track-card::before {
     content: "";
     position: absolute;
@@ -268,7 +359,6 @@ body {
     transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 호버 인터랙션: 부드럽게 떠오르며 다채로운 홀로그램 글로우 점등 */
 .track-card:hover {
     transform: translateY(-8px) scale(1.01);
     border-color: rgba(92, 225, 230, 0.35);
@@ -336,7 +426,6 @@ body {
     text-decoration: none;
 }
 
-/* CSS 추상 컬러 아트워크 (이미지가 없거나 로딩 전에도 아름다운 그라데이션 유지) */
 .album-cover {
     position: relative;
     z-index: 2;
@@ -370,7 +459,6 @@ body {
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
 }
 
-/* 커버 오른쪽 뒤로 살짝 빠져나온 LP 바이닐 레코드판 */
 .vinyl-disc {
     position: absolute;
     left: 64px;
@@ -398,7 +486,6 @@ body {
 .disc-2::after { background: radial-gradient(circle, var(--lavender-purple), #1e293b); }
 .disc-3::after { background: radial-gradient(circle, var(--coral-pink), #1e293b); }
 
-/* 카드 호버 시 앨범 커버가 밝아지고 LP판이 오른쪽으로 회전하며 나옴 */
 .track-card:hover .album-cover {
     filter: brightness(1.08);
     box-shadow: 0 12px 28px rgba(92, 225, 230, 0.2);
@@ -433,7 +520,6 @@ body {
     color: var(--text-cool);
 }
 
-/* 홀로그램 프리즘 그라데이션 구분선 */
 .prism-divider {
     height: 1px;
     width: 100%;
@@ -503,7 +589,6 @@ body {
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-/* 얇은 재생 진행 바 배경 */
 .progress-track {
     width: 100%;
     height: 3px;
@@ -512,7 +597,6 @@ body {
     overflow: hidden;
 }
 
-/* 채워진 재생 진행 게이지 (홀로그램 그라데이션) */
 .progress-fill {
     height: 100%;
     border-radius: 999px;
@@ -542,7 +626,6 @@ body {
     transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 카드 호버 시 하단 재생 바의 색상이 선명해지고 불빛이 켜짐 */
 .track-card:hover .progress-fill {
     opacity: 1;
     box-shadow: 0 0 10px rgba(92, 225, 230, 0.6);
@@ -577,7 +660,7 @@ body {
     }
 }
 
-/* 반응형 대응 (960px 이하 모바일/태블릿에서는 1열 배치) */
+/* 반응형 대응 */
 @media (max-width: 960px) {
     .playlist-tracks {
         grid-template-columns: 1fr;
@@ -586,5 +669,12 @@ body {
 
     .playlist-header h1 {
         font-size: 2.3rem;
+    }
+
+    .giant-vinyl {
+        width: 460px;
+        height: 460px;
+        right: -160px;
+        bottom: -160px;
     }
 }

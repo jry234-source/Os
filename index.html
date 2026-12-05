@@ -11,17 +11,42 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- [배경 효과 영역] 다채로운 오로라 빛망울 + 밤공기 입자 & 그리드 -->
-    <div class="background-stage" aria-hidden="true">
-        <!-- 4가지 색상의 유영하는 오로라 빛망울 -->
+    <!-- [배경 레이어 1] 다채로운 오로라 빛망울 (z-index: -2) -->
+    <div class="aurora-stage" aria-hidden="true">
         <div class="aurora-orb orb-cyan"></div>
         <div class="aurora-orb orb-violet"></div>
         <div class="aurora-orb orb-magenta"></div>
         <div class="aurora-orb orb-mint"></div>
+    </div>
 
-        <!-- 희미한 원근감 격자(Grid) & 떠다니는 밤공기 입자(Particles) -->
-        <div class="ambient-grid"></div>
-        <div class="ambient-particles"></div>
+    <!-- [배경 레이어 2] 음악 & 밤 산책 테마의 CSS/SVG 감성 오브제 (z-index: -1) -->
+    <div class="scenic-objects" aria-hidden="true">
+        <!-- 1. 우측 하단 모서리에 걸쳐 30초 주기로 느리게 회전하는 거대 LP 레코드 실루엣 -->
+        <div class="giant-vinyl"></div>
+
+        <!-- 2. 중앙 배경의 심야 라운지 네온 아치(Arch) 창문 프레임 -->
+        <div class="neon-arch"></div>
+
+        <!-- 3. 밤공기 속을 흐르는 멜로디처럼 느리게 일렁이는 사운드웨이브 리본 라인 -->
+        <svg class="soundwave-svg" viewBox="0 0 1440 400" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                    <stop offset="30%" stop-color="#5ce1e6" stop-opacity="0.35" />
+                    <stop offset="70%" stop-color="#a855f7" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#ec4899" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0" />
+                    <stop offset="40%" stop-color="#c084fc" stop-opacity="0.25" />
+                    <stop offset="75%" stop-color="#38bdf8" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <path class="wave-line wave-1" d="M-100,220 C260,110 520,330 860,200 C1150,90 1320,270 1560,180" fill="none" stroke="url(#waveGrad1)" stroke-width="1.5" />
+            <path class="wave-line wave-2" d="M-100,250 C310,340 610,120 940,240 C1210,330 1360,150 1560,230" fill="none" stroke="url(#waveGrad2)" stroke-width="1.2" />
+            <path class="wave-line wave-3" d="M-100,190 C220,280 580,150 900,260 C1180,350 1350,190 1560,210" fill="none" stroke="url(#waveGrad1)" stroke-width="0.9" />
+        </svg>
     </div>
 
     <!-- 전체 레이아웃 컨테이너 -->
