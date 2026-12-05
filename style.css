@@ -109,7 +109,7 @@ body {
     margin-bottom: 12px;
 }
 
-/* 메인 타이틀 (Midnight Walk) */
+/* 메인 타이틀 (플레이리스트 추천) */
 .playlist-header h1 {
     font-size: 3rem;
     font-weight: 200; /* 얇고 세련된 폰트 두께 */
