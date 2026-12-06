@@ -1,4 +1,4 @@
-    /* ==========================================================================
+/* ==========================================================================
    [커스터마이징 가이드]
    :root 변수를 수정하면 스모키 무채색 베이스와 딥 블루·바이올렛 네온 강도를 조절할 수 있습니다.
    ========================================================================== */
@@ -110,7 +110,7 @@ body {
 }
 
 /* ==========================================================================
-   [레이어 2] 수직 바코드 스트라이프 & 로파이 그래픽 콜라주 포스터 월 (z-index: -2)
+   [레이어 2] 수직 바코드 스트라이프 & 몽환적 자연·천체 그래픽 콜라주 (z-index: -2)
    ========================================================================== */
 .bg-layer-2 {
     position: fixed;
@@ -153,7 +153,7 @@ body {
 .barcode-left { left: 1.5vw; }
 .barcode-right { right: 1.5vw; transform: scaleX(-1); }
 
-/* 미세한 타이포그래피 스탬프 워터마크 */
+/* 미세한 영문 타이포그래피 스탬프 워터마크 */
 .typo-watermark {
     position: absolute;
     font-family: 'JetBrains Mono', monospace;
@@ -166,14 +166,14 @@ body {
 .wm-tl { top: 24px; left: 28px; }
 .wm-br { bottom: 24px; right: 28px; }
 
-/* 로파이 아트 포스터 액자 공통 스타일 (가독성 보호를 위한 투명도 & 블러 적용) */
+/* 로파이 아트 포스터 액자 공통 스타일 */
 .collage-poster {
     position: absolute;
-    background: rgba(15, 17, 26, 0.55);
+    background: rgba(15, 17, 26, 0.56);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     border: 1px solid rgba(167, 139, 250, 0.22);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(96, 165, 250, 0.08);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 22px rgba(96, 165, 250, 0.08);
     padding: 10px;
     opacity: 0.42;
     filter: blur(0.4px);
@@ -196,148 +196,130 @@ body {
     display: block;
 }
 
-/* 1. 걷는 사람의 실루엣 포스터 (좌측 상단 세로형 프레임) */
-.poster-walker {
+/* 1. 달의 위상(Moon Phases) & 천체 궤도 프레임 (좌측 상단) */
+.poster-celestial {
     top: 7%;
-    left: 3.5%;
-    width: 175px;
-    animation: posterFloat1 11s ease-in-out infinite alternate;
+    left: 3.2%;
+    width: 185px;
+    animation: posterFloat1 11.5s ease-in-out infinite alternate;
 }
 
-/* 2. 달의 위상(Moon Phases) & 고독한 풍경 프레임 (우측 상단 사각 프레임) */
-.poster-moon {
+/* 2. 야생화 & 보태니컬 실루엣 라인 아트 프레임 (우측 상단) */
+.poster-botanical {
     top: 6%;
-    right: 3.5%;
-    width: 210px;
-    animation: posterFloat2 13s ease-in-out infinite alternate;
+    right: 3.2%;
+    width: 195px;
+    animation: posterFloat2 13.5s ease-in-out infinite alternate;
 }
 
-/* 3. 빛나는 잔상(Glowing Silhouette) 연속 프레임 (좌측 하단) */
-.poster-glow-seq {
+/* 3. 추상 모션 블러 & 빛 잔상(Light Trail) 프레임 (좌측 하단) */
+.poster-light-trail {
     bottom: 9%;
-    left: 4%;
-    width: 190px;
+    left: 3.8%;
+    width: 195px;
     animation: posterFloat3 12s ease-in-out infinite alternate;
 }
 
-.silhouette-sequence {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    padding: 8px 4px 4px;
-    background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), rgba(124, 58, 237, 0.12));
-}
-
-.seq-figure {
-    width: 44px;
-    height: 112px;
-}
-
-.seq-dim {
-    fill: var(--cool-gray);
-    opacity: 0.25;
-}
-
-/* 가운데 인물 실루엣만 하얗게 발광(drop-shadow 글로우)하며 잔상을 남김 */
-.seq-lit {
-    fill: #ffffff;
-    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.85));
-    animation: silhouetteGlowPulse 4s ease-in-out infinite alternate;
-}
-
-.seq-fade {
-    fill: var(--smoky-lavender);
-    opacity: 0.18;
-    filter: blur(1px);
-}
-
-@keyframes silhouetteGlowPulse {
-    0% { opacity: 0.75; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7)); }
-    100% { opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 1)) drop-shadow(0 0 22px rgba(167, 139, 250, 0.9)); }
-}
-
-/* 4. 거친 질감의 빈티지 스텐실 아트 & 야생화 실루엣 (우측 하단) */
-.poster-stencil {
-    bottom: 8%;
-    right: 4%;
-    width: 185px;
-    height: 215px;
+.trail-canvas {
+    position: relative;
+    width: 100%;
+    height: 124px;
     overflow: hidden;
-    animation: posterFloat4 14s ease-in-out infinite alternate;
+    background: linear-gradient(135deg, rgba(15, 17, 26, 0.9), rgba(59, 130, 246, 0.14));
 }
 
-/* 흐릿한 콘크리트/나무 질감 */
-.stencil-texture {
+.trail-streak {
     position: absolute;
-    inset: 0;
-    background: 
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px),
-        linear-gradient(135deg, rgba(100, 116, 139, 0.2), rgba(15, 17, 26, 0.6));
-    pointer-events: none;
+    left: -20%;
+    width: 140%;
+    height: 14px;
+    border-radius: 999px;
+    filter: blur(8px);
 }
 
-.stencil-text {
+.streak-white {
+    top: 26%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), rgba(226, 232, 240, 0.4), transparent);
+    transform: rotate(-6deg);
+    animation: trailSweep 6s ease-in-out infinite alternate;
+}
+
+.streak-violet {
+    top: 52%;
+    height: 18px;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.85), rgba(167, 139, 250, 0.5), transparent);
+    transform: rotate(4deg);
+    animation: trailSweep 7.5s ease-in-out infinite alternate-reverse;
+}
+
+.streak-blue {
+    top: 74%;
+    height: 10px;
+    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.75), transparent);
+    transform: rotate(-3deg);
+    animation: trailSweep 5.5s ease-in-out infinite alternate;
+}
+
+.trail-wave-svg {
     position: relative;
     z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes trailSweep {
+    0% { transform: translateX(-16px) rotate(-5deg); opacity: 0.55; }
+    100% { transform: translateX(16px) rotate(4deg); opacity: 1; }
+}
+
+/* 4. 밤의 창문 아치 & 스텐실 타이포 프레임 (우측 하단) */
+.poster-arch-stencil {
+    bottom: 8%;
+    right: 3.8%;
+    width: 185px;
+    animation: posterFloat4 14.5s ease-in-out infinite alternate;
+}
+
+.arch-stage {
+    position: relative;
+    width: 100%;
+    height: 192px;
+    overflow: hidden;
+}
+
+.arch-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.arch-stencil-typo {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
-    font-size: 1.25rem;
-    line-height: 1.05;
-    letter-spacing: 0.08em;
-    color: var(--silver-white);
-    opacity: 0.7;
-}
-
-.stencil-text small {
-    font-size: 0.62rem;
-    color: var(--cobalt-blue);
-    margin-top: 6px;
-}
-
-.wildflower-svg {
-    position: absolute;
-    right: 4px;
-    bottom: 0;
-    width: 115px;
-    height: 150px;
-    filter: blur(0.6px);
-}
-
-/* 5. 중앙 상단 보조 스탬프 미니 프레임 */
-.poster-mini-tag {
-    top: 4%;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 6px 14px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.62rem;
+    font-size: 1.05rem;
+    line-height: 1.15;
     letter-spacing: 0.14em;
-    color: var(--cool-gray);
-    opacity: 0.32;
+    color: var(--silver-white);
+    opacity: 0.72;
+    filter: blur(0.45px);
+    text-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
 }
 
-.mini-bars {
-    display: flex;
-    gap: 3px;
-    height: 10px;
-    align-items: flex-end;
+.arch-stencil-typo small {
+    font-size: 0.52rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--cobalt-blue);
+    margin-top: 8px;
 }
-
-.mini-bars i {
-    display: block;
-    width: 2px;
-    background: var(--cobalt-blue);
-}
-.mini-bars i:nth-child(1) { height: 4px; }
-.mini-bars i:nth-child(2) { height: 9px; }
-.mini-bars i:nth-child(3) { height: 6px; }
-.mini-bars i:nth-child(4) { height: 10px; }
-.mini-bars i:nth-child(5) { height: 5px; }
 
 @keyframes posterFloat1 {
     0% { transform: translateY(0px) rotate(-1.5deg); }

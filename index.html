@@ -21,116 +21,136 @@
     </div>
 
     <!-- ======================================================================
-         [레이어 2] 수직 바코드 스트라이프 & 그래픽 콜라주 포스터 월 (z-index: -2)
+         [레이어 2] 수직 바코드 스트라이프 & 몽환적 자연·천체 그래픽 콜라주 (z-index: -2)
          ====================================================================== -->
     <div class="bg-layer-2" aria-hidden="true">
-        <!-- 좌우 여백 불규칙한 두께의 반투명 수직 바코드 스트라이프 & 타이포 워터마크 -->
+        <!-- 좌우 여백 불규칙한 두께의 반투명 수직 바코드 스트라이프 & 영문 스탬프 워터마크 -->
         <div class="barcode-wall barcode-left"></div>
         <div class="barcode-wall barcode-right"></div>
         <span class="typo-watermark wm-tl">ARCHIVE // NO. 042-98</span>
         <span class="typo-watermark wm-br">LO-FI FREQ &middot; 33&#8531; RPM</span>
 
-        <!-- 포스터 1: 걷는 사람의 실루엣 포스터 (좌측 상단) -->
-        <div class="collage-poster poster-walker">
-            <div class="poster-meta">FIG. 01 // NIGHT WALK</div>
-            <svg viewBox="0 0 160 220" class="poster-svg">
-                <defs>
-                    <linearGradient id="streetGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.35" />
-                        <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.05" />
-                    </linearGradient>
-                </defs>
-                <!-- 가로등 빛줄기 -->
-                <polygon points="35,25 145,205 15,205" fill="url(#streetGlow)" />
-                <circle cx="35" cy="25" r="4" fill="#e2e8f0" opacity="0.85" />
-                <!-- 홀로 걷는 사람 실루엣 -->
-                <g fill="#e2e8f0" opacity="0.82">
-                    <circle cx="82" cy="112" r="8.5" />
-                    <path d="M74,124 C78,122 86,122 90,125 L94,158 L104,196 L96,198 L85,165 L75,198 L67,196 L76,156 Z" />
-                    <path d="M75,127 L64,152 L70,155 L79,134 Z" />
-                </g>
-                <line x1="15" y1="200" x2="145" y2="200" stroke="#94a3b8" stroke-width="1" opacity="0.5" />
-            </svg>
-        </div>
-
-        <!-- 포스터 2: 달의 위상(Moon Phases) & 고독한 풍경 프레임 (우측 상단) -->
-        <div class="collage-poster poster-moon">
-            <div class="poster-meta">FIG. 02 // LUNAR PHASE</div>
-            <svg viewBox="0 0 200 180" class="poster-svg">
-                <!-- 5단계 달의 위상 배열 -->
-                <g transform="translate(0, 34)">
+        <!-- 포스터 1: 달의 위상(Moon Phases) & 천체 궤도 프레임 (좌측 상단) -->
+        <div class="collage-poster poster-celestial">
+            <div class="poster-meta">FIG. 01 // LUNAR ORBIT</div>
+            <svg viewBox="0 0 180 220" class="poster-svg">
+                <!-- 얇은 천체 원형 궤도 라인 -->
+                <circle cx="90" cy="115" r="68" fill="none" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.55" />
+                <circle cx="90" cy="115" r="46" fill="none" stroke="#a78bfa" stroke-width="0.8" opacity="0.45" />
+                <ellipse cx="90" cy="115" rx="76" ry="26" transform="rotate(-24 90 115)" fill="none" stroke="#60a5fa" stroke-width="0.8" opacity="0.55" />
+                
+                <!-- 상단 5단계 달의 위상 아이콘 배열 -->
+                <g transform="translate(0, 14)">
                     <!-- 초승달 -->
-                    <path d="M28,12 A10,10 0 1,0 28,32 A7.5,10 0 1,1 28,12 Z" fill="#e2e8f0" opacity="0.7" />
+                    <path d="M24,10 A8,8 0 1,0 24,26 A6,8 0 1,1 24,10 Z" fill="#e2e8f0" opacity="0.75" />
                     <!-- 상현달 -->
-                    <path d="M64,12 A10,10 0 0,0 64,32 Z" fill="#e2e8f0" opacity="0.8" />
-                    <!-- 보름달 (네온 글로우) -->
-                    <circle cx="100" cy="22" r="10.5" fill="#e2e8f0" />
-                    <circle cx="100" cy="22" r="15" fill="none" stroke="#a78bfa" stroke-width="0.8" opacity="0.6" />
+                    <path d="M57,10 A8,8 0 0,0 57,26 Z" fill="#e2e8f0" opacity="0.85" />
+                    <!-- 보름달 -->
+                    <circle cx="90" cy="18" r="8.5" fill="#e2e8f0" />
+                    <circle cx="90" cy="18" r="12" fill="none" stroke="#a78bfa" stroke-width="0.7" opacity="0.65" />
                     <!-- 하현달 -->
-                    <path d="M136,12 A10,10 0 0,1 136,32 Z" fill="#e2e8f0" opacity="0.8" />
+                    <path d="M123,10 A8,8 0 0,1 123,26 Z" fill="#e2e8f0" opacity="0.85" />
                     <!-- 그믐달 -->
-                    <path d="M172,12 A10,10 0 1,1 172,32 A7.5,10 0 1,0 172,12 Z" fill="#e2e8f0" opacity="0.7" />
+                    <path d="M156,10 A8,8 0 1,1 156,26 A6,8 0 1,0 156,10 Z" fill="#e2e8f0" opacity="0.75" />
                 </g>
-                <!-- 고독한 밤나무 & 언덕 실루엣 -->
-                <path d="M0,155 Q70,138 130,148 T200,142 L200,180 L0,180 Z" fill="#090a0f" opacity="0.85" />
-                <g stroke="#cbd5e1" stroke-linecap="round" fill="none" opacity="0.65">
-                    <path d="M52,146 L52,102" stroke-width="2" />
-                    <path d="M52,124 L38,110 M52,118 L66,104 M52,112 L42,96 M52,108 L60,92" stroke-width="1.2" />
-                    <path d="M38,110 L32,104 M66,104 L73,99" stroke-width="0.9" />
+
+                <!-- 중앙 천체 코어 & 별점 포인트 -->
+                <circle cx="90" cy="115" r="14" fill="none" stroke="#e2e8f0" stroke-width="1.2" opacity="0.8" />
+                <circle cx="90" cy="115" r="4" fill="#60a5fa" opacity="0.9" />
+                <circle cx="38" cy="74" r="2" fill="#e2e8f0" opacity="0.8" />
+                <circle cx="144" cy="154" r="2.5" fill="#a78bfa" opacity="0.85" />
+                <line x1="90" y1="42" x2="90" y2="188" stroke="#e2e8f0" stroke-width="0.5" opacity="0.3" />
+            </svg>
+        </div>
+
+        <!-- 포스터 2: 야생화 & 보태니컬 실루엣 라인 아트 프레임 (우측 상단) -->
+        <div class="collage-poster poster-botanical">
+            <div class="poster-meta">FIG. 02 // NOCTURNE FLORA</div>
+            <svg viewBox="0 0 190 210" class="poster-svg">
+                <defs>
+                    <radialGradient id="floraGlow" cx="50%" cy="45%" r="50%">
+                        <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#090a0f" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
+                <rect x="0" y="0" width="190" height="210" fill="url(#floraGlow)" />
+                
+                <!-- 밤공기 속 나뭇가지와 가냘픈 들꽃 라인 일러스트 -->
+                <g stroke="#e2e8f0" fill="none" stroke-linecap="round" opacity="0.78">
+                    <!-- 메인 줄기 곡선 -->
+                    <path d="M92,198 Q84,132 104,56" stroke-width="1.3" />
+                    <path d="M68,198 Q62,148 48,104" stroke-width="1" opacity="0.65" />
+                    <path d="M118,198 Q128,154 146,112" stroke-width="1" opacity="0.65" />
+
+                    <!-- 가냘픈 잎사귀 라인 -->
+                    <path d="M90,145 Q66,136 56,122 Q74,126 90,145 Z" stroke-width="0.9" />
+                    <path d="M94,124 Q122,114 134,98 Q114,104 94,124 Z" stroke-width="0.9" />
+                    <path d="M98,96 Q76,84 68,70 Q84,76 98,96 Z" stroke-width="0.9" />
+
+                    <!-- 상단 개화한 야생화 꽃잎 -->
+                    <g transform="translate(104, 52)">
+                        <circle cx="0" cy="0" r="3" fill="#a78bfa" stroke="none" />
+                        <ellipse cx="0" cy="-11" rx="3.2" ry="8" stroke-width="1" />
+                        <ellipse cx="10" cy="-3" rx="8" ry="3.2" transform="rotate(-18 10 -3)" stroke-width="1" />
+                        <ellipse cx="-10" cy="-3" rx="8" ry="3.2" transform="rotate(18 -10 -3)" stroke-width="1" />
+                        <ellipse cx="6" cy="9" rx="3.2" ry="8" transform="rotate(-32 6 9)" stroke-width="1" />
+                        <ellipse cx="-6" cy="9" rx="3.2" ry="8" transform="rotate(32 -6 9)" stroke-width="1" />
+                    </g>
+
+                    <!-- 좌측 작은 꽃봉오리 -->
+                    <g transform="translate(48, 100)">
+                        <circle cx="0" cy="0" r="2.2" fill="#60a5fa" stroke="none" />
+                        <path d="M0,0 Q-6,-8 0,-14 Q6,-8 0,0 Z" stroke-width="0.9" />
+                        <path d="M0,0 Q-10,-2 -12,-9 Q-4,-9 0,0 Z" stroke-width="0.9" />
+                    </g>
                 </g>
             </svg>
         </div>
 
-        <!-- 포스터 3: 빛나는 잔상(Glowing Silhouette) 연속 프레임 (좌측 하단) -->
-        <div class="collage-poster poster-glow-seq">
-            <div class="poster-meta">FIG. 03 // AFTERIMAGE</div>
-            <div class="silhouette-sequence">
-                <!-- 흐릿한 잔상 인물 1 -->
-                <svg viewBox="0 0 50 130" class="seq-figure seq-dim">
-                    <circle cx="25" cy="22" r="7" />
-                    <path d="M14,35 C14,31 36,31 36,35 L38,82 L32,82 L30,122 L20,122 L18,82 L12,82 Z" />
-                </svg>
-                <!-- 강렬하게 하얗게 발광하는 핵심 인물 2 -->
-                <svg viewBox="0 0 50 130" class="seq-figure seq-lit">
-                    <circle cx="25" cy="22" r="7" />
-                    <path d="M14,35 C14,31 36,31 36,35 L38,82 L32,82 L30,122 L20,122 L18,82 L12,82 Z" />
-                </svg>
-                <!-- 희미해지는 잔상 인물 3 -->
-                <svg viewBox="0 0 50 130" class="seq-figure seq-fade">
-                    <circle cx="25" cy="22" r="7" />
-                    <path d="M14,35 C14,31 36,31 36,35 L38,82 L32,82 L30,122 L20,122 L18,82 L12,82 Z" />
+        <!-- 포스터 3: 추상 모션 블러 & 빛 잔상(Light Trail) 프레임 (좌측 하단) -->
+        <div class="collage-poster poster-light-trail">
+            <div class="poster-meta">FIG. 03 // LIGHT TRAIL</div>
+            <div class="trail-canvas">
+                <!-- 하얗고 보랏빛으로 길게 번지며 흔들리는 추상적인 빛의 궤적과 수평 파동 -->
+                <div class="trail-streak streak-white"></div>
+                <div class="trail-streak streak-violet"></div>
+                <div class="trail-streak streak-blue"></div>
+                <svg viewBox="0 0 180 120" class="trail-wave-svg">
+                    <path d="M-10,42 Q45,24 90,44 T190,38" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.75" />
+                    <path d="M-10,64 Q50,82 95,60 T190,66" fill="none" stroke="#a78bfa" stroke-width="1.8" opacity="0.8" />
+                    <path d="M-10,86 Q40,70 88,88 T190,82" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.65" />
                 </svg>
             </div>
         </div>
 
-        <!-- 포스터 4: 거친 질감의 빈티지 스텐실 아트 & 야생화 실루엣 (우측 하단) -->
-        <div class="collage-poster poster-stencil">
-            <div class="stencil-texture"></div>
-            <div class="stencil-text">
-                <span>STILL</span>
-                <span>ECHOES</span>
-                <small>03:40 AM</small>
+        <!-- 포스터 4: 밤의 창문 아치 & 스텐실 타이포 프레임 (우측 하단) -->
+        <div class="collage-poster poster-arch-stencil">
+            <div class="poster-meta">FIG. 04 // MIDNIGHT ARCH</div>
+            <div class="arch-stage">
+                <!-- 은은한 네온 테두리로 이루어진 아치형 건축 창문 실루엣 -->
+                <svg viewBox="0 0 170 200" class="arch-svg">
+                    <defs>
+                        <linearGradient id="archWindowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.28" />
+                            <stop offset="65%" stop-color="#7c3aed" stop-opacity="0.16" />
+                            <stop offset="100%" stop-color="#090a0f" stop-opacity="0.6" />
+                        </linearGradient>
+                    </defs>
+                    <!-- 외곽 아치 네온 프레임 -->
+                    <path d="M24,188 L24,84 A61,61 0 0,1 146,84 L146,188 Z" fill="url(#archWindowGrad)" stroke="#a78bfa" stroke-width="1.3" opacity="0.85" />
+                    <!-- 내부 아치 창살 디테일 -->
+                    <path d="M34,188 L34,86 A51,51 0 0,1 136,86 L136,188" fill="none" stroke="#e2e8f0" stroke-width="0.7" opacity="0.45" />
+                    <line x1="85" y1="24" x2="85" y2="188" stroke="#94a3b8" stroke-width="0.7" opacity="0.4" />
+                    <line x1="24" y1="112" x2="146" y2="112" stroke="#94a3b8" stroke-width="0.7" opacity="0.4" />
+                    <line x1="24" y1="150" x2="146" y2="150" stroke="#94a3b8" stroke-width="0.7" opacity="0.4" />
+                </svg>
+                <!-- 아치 창문 위에 겹쳐진 흐릿한 빈티지 스텐실 타이포그래피 -->
+                <div class="arch-stencil-typo">
+                    <span>STILL</span>
+                    <span>NOCTURNE</span>
+                    <small>03:40 AM // SILENT CITY</small>
+                </div>
             </div>
-            <!-- 흐릿한 야생화 실루엣 SVG -->
-            <svg viewBox="0 0 120 160" class="wildflower-svg">
-                <g stroke="#e2e8f0" fill="none" stroke-width="1.3" opacity="0.65">
-                    <path d="M60,155 Q56,105 64,52" />
-                    <path d="M59,120 Q42,108 36,92" />
-                    <path d="M60,96 Q78,84 84,68" />
-                    <!-- 야생화 꽃잎 실루엣 -->
-                    <circle cx="64" cy="46" r="4" fill="#a78bfa" opacity="0.7" />
-                    <ellipse cx="64" cy="36" rx="3" ry="7" fill="#e2e8f0" opacity="0.5" />
-                    <ellipse cx="73" cy="46" rx="7" ry="3" fill="#e2e8f0" opacity="0.5" />
-                    <ellipse cx="55" cy="46" rx="7" ry="3" fill="#e2e8f0" opacity="0.5" />
-                    <ellipse cx="64" cy="56" rx="3" ry="7" fill="#e2e8f0" opacity="0.5" />
-                </g>
-            </svg>
-        </div>
-
-        <!-- 보조 미니 프레임 5: 중앙 상단 배후 콜라주 스탬프 프레임 -->
-        <div class="collage-poster poster-mini-tag">
-            <span>SIDE A // ANALOG TAPE</span>
-            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
     </div>
 
