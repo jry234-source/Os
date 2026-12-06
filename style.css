@@ -1,26 +1,22 @@
-/* ==========================================================================
+    /* ==========================================================================
    [커스터마이징 가이드]
-   :root 변수를 수정하면 스모키 모노크롬 배경과 블루·바이올렛 네온 강도를 조절할 수 있습니다.
+   :root 변수를 수정하면 스모키 무채색 베이스와 딥 블루·바이올렛 네온 강도를 조절할 수 있습니다.
    ========================================================================== */
 :root {
-    /* 베이스 그라데이션 (짙은 차콜 블랙 -> 스모키 그레이) */
     --bg-charcoal: #090a0f;
     --bg-smoky: #161822;
 
-    /* 스모키 모노크롬 주조색 */
     --silver-white: #e2e8f0;
     --cool-gray: #94a3b8;
     --smoky-gray: #64748b;
     --deep-charcoal: #0f111a;
 
-    /* 딥 블루 & 바이올렛 네온 포인트 */
     --cobalt-blue: #60a5fa;
     --slate-blue: #3b82f6;
     --neon-violet: #8b5cf6;
     --deep-violet: #7c3aed;
     --smoky-lavender: #a78bfa;
 
-    /* 글래스모피즘 카드 질감 */
     --card-bg: rgba(15, 17, 26, 0.75);
     --card-border: rgba(167, 139, 250, 0.22);
 }
@@ -45,9 +41,9 @@ body {
 }
 
 /* ==========================================================================
-   2-A. [배경 레이어 1] 역동적인 네온 & 모션 블러 라이트 + 필름 그레인 (z-index: -3)
+   [레이어 1] 베이스 & 오로라 네온 라이트 + 필름 그레인 (z-index: -3)
    ========================================================================== */
-.ambient-light-stage {
+.bg-layer-1 {
     position: fixed;
     inset: 0;
     z-index: -3;
@@ -59,8 +55,8 @@ body {
     position: absolute;
     border-radius: 50%;
     filter: blur(95px);
-    opacity: 0.28;
-    will-change: transform, opacity;
+    opacity: 0.26;
+    will-change: transform;
 }
 
 .orb-slate {
@@ -69,7 +65,7 @@ body {
     top: -10%;
     left: -6%;
     background: radial-gradient(circle, var(--slate-blue) 0%, transparent 70%);
-    animation: nebulaDrift1 13s ease-in-out infinite alternate;
+    animation: driftOrb1 15s ease-in-out infinite alternate;
 }
 
 .orb-violet {
@@ -78,7 +74,7 @@ body {
     bottom: -14%;
     right: -6%;
     background: radial-gradient(circle, var(--deep-violet) 0%, transparent 70%);
-    animation: nebulaDrift2 16s ease-in-out infinite alternate;
+    animation: driftOrb2 15s ease-in-out infinite alternate;
 }
 
 .orb-lavender {
@@ -87,33 +83,9 @@ body {
     top: 25%;
     left: 42%;
     background: radial-gradient(circle, var(--smoky-lavender) 0%, transparent 70%);
-    animation: nebulaDrift3 15s ease-in-out infinite alternate;
+    animation: driftOrb3 15s ease-in-out infinite alternate;
 }
 
-/* 은은한 화이트 플래시 잔상(Motion Blur 빛 번짐) */
-.motion-flash {
-    position: absolute;
-    width: 420px;
-    height: 120vh;
-    top: -10%;
-    background: linear-gradient(90deg, transparent 0%, rgba(226, 232, 240, 0.08) 50%, transparent 100%);
-    filter: blur(55px);
-    will-change: transform, opacity;
-}
-
-.flash-1 {
-    left: 12%;
-    transform: rotate(-22deg);
-    animation: flashBlurSweep1 14s ease-in-out infinite alternate;
-}
-
-.flash-2 {
-    right: 15%;
-    transform: rotate(18deg);
-    animation: flashBlurSweep2 17s ease-in-out infinite alternate;
-}
-
-/* 미세한 필름 그레인 질감 */
 .film-grain {
     position: absolute;
     inset: 0;
@@ -122,35 +94,25 @@ body {
     background-repeat: repeat;
 }
 
-@keyframes nebulaDrift1 {
-    0% { transform: translate(0, 0) scale(1); opacity: 0.24; }
-    100% { transform: translate(140px, 95px) scale(1.16); opacity: 0.34; }
+@keyframes driftOrb1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(130px, 90px) scale(1.14); }
 }
 
-@keyframes nebulaDrift2 {
-    0% { transform: translate(0, 0) scale(1); opacity: 0.25; }
-    100% { transform: translate(-150px, -90px) scale(1.18); opacity: 0.36; }
+@keyframes driftOrb2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-140px, -85px) scale(1.16); }
 }
 
-@keyframes nebulaDrift3 {
-    0% { transform: translate(-15%, -10%) scale(0.95); opacity: 0.18; }
-    100% { transform: translate(18%, 16%) scale(1.15); opacity: 0.28; }
-}
-
-@keyframes flashBlurSweep1 {
-    0% { transform: rotate(-22deg) translateX(-45px); opacity: 0.35; }
-    100% { transform: rotate(-16deg) translateX(55px); opacity: 0.85; }
-}
-
-@keyframes flashBlurSweep2 {
-    0% { transform: rotate(18deg) translateX(45px); opacity: 0.8; }
-    100% { transform: rotate(12deg) translateX(-50px); opacity: 0.3; }
+@keyframes driftOrb3 {
+    0% { transform: translate(-15%, -10%) scale(0.95); }
+    100% { transform: translate(18%, 15%) scale(1.12); }
 }
 
 /* ==========================================================================
-   2-B. [배경 레이어 2] 화면을 꽉 채우는 음악 오브제 레이어 (z-index: -2)
+   [레이어 2] 수직 바코드 스트라이프 & 로파이 그래픽 콜라주 포스터 월 (z-index: -2)
    ========================================================================== */
-.sound-objects-stage {
+.bg-layer-2 {
     position: fixed;
     inset: 0;
     z-index: -2;
@@ -158,33 +120,277 @@ body {
     pointer-events: none;
 }
 
-/* 1. 좌측 상단 & 우측 하단 배경 거대 회전 바이닐(LP) 레코드 */
-.bg-vinyl {
+/* 좌우 여백 불규칙한 두께의 반투명 수직 바코드 스트라이프 */
+.barcode-wall {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 150px;
+    opacity: 0.14;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.9) 0px,
+        rgba(0, 0, 0, 0.9) 3px,
+        transparent 3px,
+        transparent 7px,
+        rgba(226, 232, 240, 0.45) 7px,
+        rgba(226, 232, 240, 0.45) 8px,
+        transparent 8px,
+        transparent 14px,
+        rgba(0, 0, 0, 0.85) 14px,
+        rgba(0, 0, 0, 0.85) 20px,
+        transparent 20px,
+        transparent 25px,
+        rgba(167, 139, 250, 0.4) 25px,
+        rgba(167, 139, 250, 0.4) 27px,
+        transparent 27px,
+        transparent 36px
+    );
+    mask-image: linear-gradient(to bottom, transparent 5%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 1) 70%, transparent 95%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 5%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 1) 70%, transparent 95%);
+}
+
+.barcode-left { left: 1.5vw; }
+.barcode-right { right: 1.5vw; transform: scaleX(-1); }
+
+/* 미세한 타이포그래피 스탬프 워터마크 */
+.typo-watermark {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    color: var(--silver-white);
+    opacity: 0.14;
+}
+
+.wm-tl { top: 24px; left: 28px; }
+.wm-br { bottom: 24px; right: 28px; }
+
+/* 로파이 아트 포스터 액자 공통 스타일 (가독성 보호를 위한 투명도 & 블러 적용) */
+.collage-poster {
+    position: absolute;
+    background: rgba(15, 17, 26, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 20px rgba(96, 165, 250, 0.08);
+    padding: 10px;
+    opacity: 0.42;
+    filter: blur(0.4px);
+    will-change: transform;
+}
+
+.poster-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--cool-gray);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.12);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+}
+
+.poster-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 1. 걷는 사람의 실루엣 포스터 (좌측 상단 세로형 프레임) */
+.poster-walker {
+    top: 7%;
+    left: 3.5%;
+    width: 175px;
+    animation: posterFloat1 11s ease-in-out infinite alternate;
+}
+
+/* 2. 달의 위상(Moon Phases) & 고독한 풍경 프레임 (우측 상단 사각 프레임) */
+.poster-moon {
+    top: 6%;
+    right: 3.5%;
+    width: 210px;
+    animation: posterFloat2 13s ease-in-out infinite alternate;
+}
+
+/* 3. 빛나는 잔상(Glowing Silhouette) 연속 프레임 (좌측 하단) */
+.poster-glow-seq {
+    bottom: 9%;
+    left: 4%;
+    width: 190px;
+    animation: posterFloat3 12s ease-in-out infinite alternate;
+}
+
+.silhouette-sequence {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 8px 4px 4px;
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), rgba(124, 58, 237, 0.12));
+}
+
+.seq-figure {
+    width: 44px;
+    height: 112px;
+}
+
+.seq-dim {
+    fill: var(--cool-gray);
+    opacity: 0.25;
+}
+
+/* 가운데 인물 실루엣만 하얗게 발광(drop-shadow 글로우)하며 잔상을 남김 */
+.seq-lit {
+    fill: #ffffff;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 18px rgba(96, 165, 250, 0.85));
+    animation: silhouetteGlowPulse 4s ease-in-out infinite alternate;
+}
+
+.seq-fade {
+    fill: var(--smoky-lavender);
+    opacity: 0.18;
+    filter: blur(1px);
+}
+
+@keyframes silhouetteGlowPulse {
+    0% { opacity: 0.75; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7)); }
+    100% { opacity: 1; filter: drop-shadow(0 0 12px rgba(255, 255, 255, 1)) drop-shadow(0 0 22px rgba(167, 139, 250, 0.9)); }
+}
+
+/* 4. 거친 질감의 빈티지 스텐실 아트 & 야생화 실루엣 (우측 하단) */
+.poster-stencil {
+    bottom: 8%;
+    right: 4%;
+    width: 185px;
+    height: 215px;
+    overflow: hidden;
+    animation: posterFloat4 14s ease-in-out infinite alternate;
+}
+
+/* 흐릿한 콘크리트/나무 질감 */
+.stencil-texture {
+    position: absolute;
+    inset: 0;
+    background: 
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px),
+        linear-gradient(135deg, rgba(100, 116, 139, 0.2), rgba(15, 17, 26, 0.6));
+    pointer-events: none;
+}
+
+.stencil-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+    color: var(--silver-white);
+    opacity: 0.7;
+}
+
+.stencil-text small {
+    font-size: 0.62rem;
+    color: var(--cobalt-blue);
+    margin-top: 6px;
+}
+
+.wildflower-svg {
+    position: absolute;
+    right: 4px;
+    bottom: 0;
+    width: 115px;
+    height: 150px;
+    filter: blur(0.6px);
+}
+
+/* 5. 중앙 상단 보조 스탬프 미니 프레임 */
+.poster-mini-tag {
+    top: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--cool-gray);
+    opacity: 0.32;
+}
+
+.mini-bars {
+    display: flex;
+    gap: 3px;
+    height: 10px;
+    align-items: flex-end;
+}
+
+.mini-bars i {
+    display: block;
+    width: 2px;
+    background: var(--cobalt-blue);
+}
+.mini-bars i:nth-child(1) { height: 4px; }
+.mini-bars i:nth-child(2) { height: 9px; }
+.mini-bars i:nth-child(3) { height: 6px; }
+.mini-bars i:nth-child(4) { height: 10px; }
+.mini-bars i:nth-child(5) { height: 5px; }
+
+@keyframes posterFloat1 {
+    0% { transform: translateY(0px) rotate(-1.5deg); }
+    100% { transform: translateY(-18px) rotate(1deg); }
+}
+@keyframes posterFloat2 {
+    0% { transform: translateY(0px) rotate(1.5deg); }
+    100% { transform: translateY(18px) rotate(-1deg); }
+}
+@keyframes posterFloat3 {
+    0% { transform: translateY(0px) rotate(1deg); }
+    100% { transform: translateY(-16px) rotate(-1.5deg); }
+}
+@keyframes posterFloat4 {
+    0% { transform: translateY(0px) rotate(-1deg); }
+    100% { transform: translateY(16px) rotate(1.5deg); }
+}
+
+/* ==========================================================================
+   [레이어 3] 회전하는 대형 LP & 사운드웨이브 + 하단 이퀄라이저 (z-index: -1)
+   ========================================================================== */
+.bg-layer-3 {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-giant-lp {
     position: absolute;
     border-radius: 50%;
     background:
-        radial-gradient(circle, rgba(9, 10, 15, 0.95) 9%, rgba(167, 139, 250, 0.4) 10%, rgba(96, 165, 250, 0.28) 21%, transparent 22%),
-        repeating-radial-gradient(circle, rgba(226, 232, 240, 0.14) 0px, rgba(226, 232, 240, 0.14) 1px, transparent 2px, transparent 6px);
-    border: 1px solid rgba(226, 232, 240, 0.18);
-    transition: opacity 0.45s ease;
+        radial-gradient(circle, rgba(9, 10, 15, 0.95) 9%, rgba(167, 139, 250, 0.35) 10%, rgba(96, 165, 250, 0.25) 20%, transparent 21%),
+        repeating-radial-gradient(circle, rgba(226, 232, 240, 0.12) 0px, rgba(226, 232, 240, 0.12) 1px, transparent 2px, transparent 6px);
+    border: 1px solid rgba(226, 232, 240, 0.15);
+    opacity: 0.2;
 }
 
-.vinyl-top-left {
-    width: 480px;
-    height: 480px;
-    top: -150px;
-    left: -150px;
-    opacity: 0.18;
-    animation: spin 32s linear infinite;
+.lp-left {
+    width: 440px;
+    height: 440px;
+    top: -130px;
+    left: 12%;
+    animation: spin 34s linear infinite;
 }
 
-.vinyl-bottom-right {
-    width: 580px;
-    height: 580px;
-    bottom: -180px;
-    right: -170px;
-    opacity: 0.18;
-    animation: spin 38s linear infinite reverse;
+.lp-right {
+    width: 500px;
+    height: 500px;
+    bottom: -160px;
+    right: 12%;
+    animation: spin 40s linear infinite reverse;
 }
 
 @keyframes spin {
@@ -192,55 +398,48 @@ body {
     to { transform: rotate(360deg); }
 }
 
-/* 2-A. 배경 가로 전체를 가로지르는 실버·퍼플 사운드웨이브 곡선 (SVG) */
 .soundwave-svg {
     position: absolute;
-    top: 48%;
+    top: 49%;
     left: -5%;
     width: 110%;
-    height: 340px;
+    height: 320px;
     transform: translateY(-50%);
-    filter: blur(0.6px);
+    filter: blur(0.5px);
 }
 
-.c1 { animation: waveGlide1 11s ease-in-out infinite alternate; }
-.c2 { animation: waveGlide2 14s ease-in-out infinite alternate; }
-.c3 { animation: waveGlide3 16s ease-in-out infinite alternate; }
+.c1 { animation: waveGlide1 12s ease-in-out infinite alternate; }
+.c2 { animation: waveGlide2 15s ease-in-out infinite alternate; }
 
 @keyframes waveGlide1 {
-    0% { transform: translateX(-28px) scaleY(0.92); }
-    100% { transform: translateX(28px) scaleY(1.12); }
+    0% { transform: translateX(-25px) scaleY(0.92); }
+    100% { transform: translateX(25px) scaleY(1.12); }
 }
 @keyframes waveGlide2 {
-    0% { transform: translateX(32px) scaleY(1.1); }
-    100% { transform: translateX(-32px) scaleY(0.88); }
-}
-@keyframes waveGlide3 {
-    0% { transform: translateX(-18px) translateY(8px); }
-    100% { transform: translateX(22px) translateY(-8px); }
+    0% { transform: translateX(28px) scaleY(1.1); }
+    100% { transform: translateX(-28px) scaleY(0.88); }
 }
 
-/* 2-B. 화면 하단 모노크롬 & 블루 네온 이퀄라이저 바 */
 .spectrum-equalizer {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 96px;
+    height: 84px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 5px;
-    padding: 0 12px;
-    opacity: 0.24;
+    padding: 0 14px;
+    opacity: 0.22;
     transition: opacity 0.45s ease;
 }
 
 .spectrum-equalizer span {
     flex: 1;
-    height: 24px;
+    height: 22px;
     border-radius: 3px 3px 0 0;
-    background: linear-gradient(to top, rgba(226, 232, 240, 0.7) 0%, var(--cobalt-blue) 60%, var(--neon-violet) 100%);
+    background: linear-gradient(to top, rgba(226, 232, 240, 0.65) 0%, var(--cobalt-blue) 60%, var(--neon-violet) 100%);
     animation: eqHeavyFlow 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
 }
 
@@ -250,100 +449,17 @@ body {
 .spectrum-equalizer span:nth-child(5n) { animation-duration: 2.8s; animation-delay: 0.4s; }
 
 body:has(.track-card:hover) .spectrum-equalizer {
-    opacity: 0.4;
+    opacity: 0.38;
 }
 
 @keyframes eqHeavyFlow {
     0% { height: 12px; opacity: 0.4; }
-    50% { height: 74px; opacity: 0.9; }
-    100% { height: 28px; opacity: 0.6; }
-}
-
-/* 3. 부유하는 유리 링 & 음파 파동(Pulse) */
-.glass-ring {
-    position: absolute;
-    border-radius: 50%;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(167, 139, 250, 0.22);
-    background: radial-gradient(circle, transparent 62%, rgba(96, 165, 250, 0.08) 100%);
-    box-shadow: 0 0 32px rgba(96, 165, 250, 0.1);
-}
-
-.ring-center {
-    top: 50%;
-    left: 50%;
-    width: 620px;
-    height: 620px;
-    transform: translate(-50%, -50%);
-    border-color: rgba(96, 165, 250, 0.15);
-    animation: ringBreath 9s ease-in-out infinite alternate;
-}
-
-.ring-left {
-    top: 26%;
-    left: 4%;
-    width: 140px;
-    height: 140px;
-    animation: ringFloat1 8s ease-in-out infinite alternate;
-}
-
-.ring-right {
-    bottom: 22%;
-    right: 5%;
-    width: 170px;
-    height: 170px;
-    border-color: rgba(139, 92, 246, 0.25);
-    animation: ringFloat2 10s ease-in-out infinite alternate;
-}
-
-.sonic-pulse {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(96, 165, 250, 0.28);
-}
-
-.pulse-1 {
-    top: 50%;
-    left: 50%;
-    width: 480px;
-    height: 480px;
-    transform: translate(-50%, -50%) scale(0.7);
-    animation: slowPulseExpand 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.pulse-2 {
-    top: 20%;
-    right: 18%;
-    width: 180px;
-    height: 180px;
-    border-color: rgba(167, 139, 250, 0.26);
-    animation: cornerPulseExpand 5.5s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite;
-}
-
-@keyframes ringBreath {
-    0% { transform: translate(-50%, -50%) scale(0.96); }
-    100% { transform: translate(-50%, -50%) scale(1.04); }
-}
-@keyframes ringFloat1 {
-    0% { transform: translateY(0px); }
-    100% { transform: translateY(-24px); }
-}
-@keyframes ringFloat2 {
-    0% { transform: translateY(0px); }
-    100% { transform: translateY(24px); }
-}
-@keyframes slowPulseExpand {
-    0% { transform: translate(-50%, -50%) scale(0.65); opacity: 0.65; }
-    100% { transform: translate(-50%, -50%) scale(1.85); opacity: 0; }
-}
-@keyframes cornerPulseExpand {
-    0% { transform: scale(0.6); opacity: 0.6; }
-    100% { transform: scale(1.7); opacity: 0; }
+    50% { height: 68px; opacity: 0.9; }
+    100% { height: 26px; opacity: 0.6; }
 }
 
 /* ==========================================================================
-   3. 전체 레이아웃 컨테이너 (gap: 26px 입체 배치)
+   [전경 콘텐츠] 전체 레이아웃 컨테이너 & 헤더
    ========================================================================== */
 .container {
     position: relative;
@@ -356,12 +472,9 @@ body:has(.track-card:hover) .spectrum-equalizer {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 56px 24px 48px;
+    padding: 64px 24px 48px;
 }
 
-/* ==========================================================================
-   4. 헤더 영역 (<header>) — 차분한 타이틀과 서브 카피만 배치
-   ========================================================================== */
 .lounge-header {
     text-align: center;
     margin-bottom: 44px;
@@ -387,7 +500,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
 }
 
 /* ==========================================================================
-   5. 메인 트랙 섹션 (<section> & gap: 26px)
+   메인 트랙 섹션 (<section> & gap: 26px) & 카드 (<article>)
    ========================================================================== */
 .playlist-grid {
     display: grid;
@@ -396,9 +509,6 @@ body:has(.track-card:hover) .spectrum-equalizer {
     width: 100%;
 }
 
-/* ==========================================================================
-   6. 개별 곡 소개 카드 (<article>) — 컬러 앨범 커버 & 회전 LP 디스크 카드
-   ========================================================================== */
 .track-card {
     display: flex;
     flex-direction: column;
@@ -409,7 +519,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
     border-radius: 20px;
     padding: 24px;
     box-shadow: 
-        0 18px 40px rgba(0, 0, 0, 0.55),
+        0 18px 40px rgba(0, 0, 0, 0.58),
         0 0 28px rgba(96, 165, 250, 0.08),
         0 0 36px rgba(139, 92, 246, 0.08),
         inset 0 1px 0 rgba(226, 232, 240, 0.08);
@@ -423,7 +533,6 @@ body:has(.track-card:hover) .spectrum-equalizer {
 .track-card:nth-child(2) { animation-delay: 0.26s; }
 .track-card:nth-child(3) { animation-delay: 0.4s; }
 
-/* 카드 호버 시 부드럽게 떠오르며 딥 블루·바이올렛 네온 빛이 깊어짐 */
 .track-card:hover {
     transform: translateY(-6px) scale(1.015);
     border-color: rgba(139, 92, 246, 0.5);
@@ -434,7 +543,6 @@ body:has(.track-card:hover) .spectrum-equalizer {
         inset 0 1px 0 rgba(226, 232, 240, 0.18);
 }
 
-/* 상단 모노스페이스 트랙 정보 */
 .track-top-info {
     display: flex;
     align-items: center;
@@ -445,9 +553,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
     letter-spacing: 0.08em;
 }
 
-.mono-meta {
-    color: var(--cool-gray);
-}
+.mono-meta { color: var(--cool-gray); }
 
 .mono-tag {
     color: var(--cobalt-blue);
@@ -458,7 +564,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
 }
 
 /* ==========================================================================
-   7. 컬러 앨범 커버 & 재킷 옆으로 튀어나와 360도 회전하는 LP 디스크
+   컬러 앨범 커버 & 튀어나와 360도 회전하는 LP 디스크
    ========================================================================== */
 .vinyl-showcase {
     position: relative;
@@ -470,7 +576,6 @@ body:has(.track-card:hover) .spectrum-equalizer {
     text-decoration: none;
 }
 
-/* 정사각형 컬러 앨범 재킷 (linear-gradient + conic-gradient 조합) */
 .album-jacket {
     position: relative;
     z-index: 2;
@@ -484,21 +589,18 @@ body:has(.track-card:hover) .spectrum-equalizer {
     transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 곡 1: 시안-바이올렛 그라데이션 아트워크 */
 .jacket-cyan-violet {
     background: 
         linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(139, 92, 246, 0.55)),
         conic-gradient(from 45deg at 50% 50%, #0ea5e9, #8b5cf6, #38bdf8, #312e81, #0ea5e9);
 }
 
-/* 곡 2: 딥블루-마젠타 그라데이션 아트워크 */
 .jacket-blue-magenta {
     background: 
         linear-gradient(135deg, rgba(37, 99, 235, 0.5), rgba(236, 72, 153, 0.55)),
         conic-gradient(from 135deg at 50% 50%, #1d4ed8, #ec4899, #6366f1, #831843, #1d4ed8);
 }
 
-/* 곡 3: 실버-에메랄드 그라데이션 아트워크 */
 .jacket-silver-emerald {
     background: 
         linear-gradient(135deg, rgba(226, 232, 240, 0.35), rgba(16, 185, 129, 0.55)),
@@ -514,88 +616,63 @@ body:has(.track-card:hover) .spectrum-equalizer {
     transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 재킷 옆으로 절반쯤 걸쳐 나와 있는 LP 슬라이드 컨테이너 */
 .vinyl-slide {
     position: absolute;
-    left: 68px; /* 132px 재킷에서 절반쯤 오른쪽으로 튀어나옴 */
+    left: 68px;
     z-index: 1;
     width: 122px;
     height: 122px;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 실제로 360도 빙글빙글 회전하는 검은색 바이닐(LP) 레코드판 */
 .spinning-record {
     position: relative;
     width: 100%;
     height: 100%;
     border-radius: 50%;
     background:
-        /* 중앙 스핀들 구멍 & 흰색 테두리 링 */
         radial-gradient(circle, #090a0f 11%, rgba(255, 255, 255, 0.45) 12%, rgba(255, 255, 255, 0.45) 13.5%, transparent 14%),
-        /* 바이닐 레코드판 빛 반사광 (회전하는 느낌이 직관적으로 보이도록) */
         conic-gradient(from 20deg, transparent 0deg, rgba(255, 255, 255, 0.16) 35deg, transparent 70deg, transparent 180deg, rgba(255, 255, 255, 0.14) 215deg, transparent 250deg),
-        /* 미세한 레코드 홈(Groove) 결 */
         repeating-radial-gradient(circle, rgba(255, 255, 255, 0.06) 0px, rgba(255, 255, 255, 0.06) 1.5px, transparent 2.5px, transparent 5px),
-        /* 딥 블랙 바이닐 판 베이스 */
         radial-gradient(circle, #18181b 0%, #050507 100%);
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
     animation: spin 8s linear infinite;
 }
 
-/* LP판 중앙 포인트 컬러 라벨 */
 .spinning-record::after {
     content: "";
     position: absolute;
     inset: 38px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    /* 중앙 구멍 뚫기 */
     mask-image: radial-gradient(circle, transparent 24%, black 26%);
     -webkit-mask-image: radial-gradient(circle, transparent 24%, black 26%);
 }
 
-.label-cyan-violet::after {
-    background: linear-gradient(135deg, #38bdf8, #8b5cf6);
-}
+.label-cyan-violet::after { background: linear-gradient(135deg, #38bdf8, #8b5cf6); }
+.label-blue-magenta::after { background: linear-gradient(135deg, #3b82f6, #ec4899); }
+.label-silver-emerald::after { background: linear-gradient(135deg, #e2e8f0, #10b981); }
 
-.label-blue-magenta::after {
-    background: linear-gradient(135deg, #3b82f6, #ec4899);
-}
-
-.label-silver-emerald::after {
-    background: linear-gradient(135deg, #e2e8f0, #10b981);
-}
-
-/* 카드 호버 시: LP 디스크가 재킷 바깥으로 살짝 더 밀려 나오며 회전 속도가 빨라짐 */
-.track-card:hover .vinyl-slide {
-    transform: translateX(26px);
-}
-
+.track-card:hover .vinyl-slide { transform: translateX(26px); }
 .track-card:hover .spinning-record {
     animation-duration: 3s;
     box-shadow: 0 12px 28px rgba(96, 165, 250, 0.25);
 }
-
-/* 카드 호버 시: 컬러 앨범 커버의 색감이 더욱 선명하게 빛남 */
 .track-card:hover .album-jacket {
     filter: saturate(1.25) brightness(1.1);
     border-color: rgba(255, 255, 255, 0.35);
     box-shadow: 0 14px 32px rgba(96, 165, 250, 0.28);
 }
-
 .track-card:hover .album-jacket img {
     opacity: 1;
     transform: scale(1.04);
 }
 
 /* ==========================================================================
-   8. 곡 타이틀 & 소개/감상평 본문
+   곡 타이틀, 본문, 하단 주파수 바 & 푸터
    ========================================================================== */
-.title-block {
-    margin-bottom: 14px;
-}
+.title-block { margin-bottom: 14px; }
 
 .song-title {
     font-size: 1.4rem;
@@ -635,9 +712,7 @@ body:has(.track-card:hover) .spectrum-equalizer {
     margin-bottom: 5px;
 }
 
-.note-highlight h3 {
-    color: var(--cobalt-blue);
-}
+.note-highlight h3 { color: var(--cobalt-blue); }
 
 .text-group p {
     font-size: 0.88rem;
@@ -659,9 +734,6 @@ body:has(.track-card:hover) .spectrum-equalizer {
     opacity: 0.92;
 }
 
-/* ==========================================================================
-   9. 카드 하단 LOW · MID · HIGH 주파수 인디케이터 & 프로그레스 바
-   ========================================================================== */
 .card-audio-footer {
     margin-top: auto;
     padding-top: 14px;
@@ -749,22 +821,10 @@ body:has(.track-card:hover) .spectrum-equalizer {
     letter-spacing: 0.08em;
 }
 
-.mono-time {
-    color: var(--smoky-gray);
-}
+.mono-time { color: var(--smoky-gray); }
+.mono-action { color: var(--cool-gray); transition: color 0.45s ease; }
+.track-card:hover .mono-action { color: var(--cobalt-blue); }
 
-.mono-action {
-    color: var(--cool-gray);
-    transition: color 0.45s ease;
-}
-
-.track-card:hover .mono-action {
-    color: var(--cobalt-blue);
-}
-
-/* ==========================================================================
-   10. 푸터 (<footer>) & 안개 초점(focus-in) 등장 애니메이션
-   ========================================================================== */
 .lounge-footer {
     margin-top: 48px;
     text-align: center;
@@ -797,5 +857,9 @@ body:has(.track-card:hover) .spectrum-equalizer {
 
     .lounge-header h1 {
         font-size: 2.1rem;
+    }
+
+    .collage-poster {
+        opacity: 0.25;
     }
 }

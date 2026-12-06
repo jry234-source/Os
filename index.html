@@ -3,59 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>플레이리스트 추천 // 무채색 밤을 채우는 깊은 울림</title>
+    <title>MIDNIGHT FREQUENCY // 무채색 밤을 채우는 깊은 울림</title>
     <!-- 모던 산세리프(Pretendard, Inter) & 깔끔한 모노스페이스(JetBrains Mono) -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- ======================================================================
-         [배경 레이어 1] 역동적인 네온 & 모션 블러 라이트 + 필름 그레인 (z-index: -3)
+         [레이어 1] 베이스 & 오로라 네온 라이트 + 필름 그레인 (z-index: -3)
          ====================================================================== -->
-    <div class="ambient-light-stage" aria-hidden="true">
+    <div class="bg-layer-1" aria-hidden="true">
         <div class="nebula-orb orb-slate"></div>
         <div class="nebula-orb orb-violet"></div>
         <div class="nebula-orb orb-lavender"></div>
-
-        <!-- 은은한 화이트 플래시 잔상(Motion Blur 빛 번짐) -->
-        <div class="motion-flash flash-1"></div>
-        <div class="motion-flash flash-2"></div>
-
-        <!-- 미세한 필름 그레인 질감 -->
         <div class="film-grain"></div>
     </div>
 
     <!-- ======================================================================
-         [배경 레이어 2] 화면을 꽉 채우는 음악 오브제 레이어 (z-index: -2)
+         [레이어 2] 수직 바코드 스트라이프 & 그래픽 콜라주 포스터 월 (z-index: -2)
          ====================================================================== -->
-    <div class="sound-objects-stage" aria-hidden="true">
-        <!-- 1. 좌측 상단 & 우측 하단 배경 거대 회전 바이닐(LP) 레코드 -->
-        <div class="bg-vinyl vinyl-top-left"></div>
-        <div class="bg-vinyl vinyl-bottom-right"></div>
+    <div class="bg-layer-2" aria-hidden="true">
+        <!-- 좌우 여백 불규칙한 두께의 반투명 수직 바코드 스트라이프 & 타이포 워터마크 -->
+        <div class="barcode-wall barcode-left"></div>
+        <div class="barcode-wall barcode-right"></div>
+        <span class="typo-watermark wm-tl">ARCHIVE // NO. 042-98</span>
+        <span class="typo-watermark wm-br">LO-FI FREQ &middot; 33&#8531; RPM</span>
 
-        <!-- 2-A. 배경 가로 전체를 부드럽게 가로지르는 실버·퍼플 사운드웨이브 곡선 (SVG) -->
+        <!-- 포스터 1: 걷는 사람의 실루엣 포스터 (좌측 상단) -->
+        <div class="collage-poster poster-walker">
+            <div class="poster-meta">FIG. 01 // NIGHT WALK</div>
+            <svg viewBox="0 0 160 220" class="poster-svg">
+                <defs>
+                    <linearGradient id="streetGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.35" />
+                        <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.05" />
+                    </linearGradient>
+                </defs>
+                <!-- 가로등 빛줄기 -->
+                <polygon points="35,25 145,205 15,205" fill="url(#streetGlow)" />
+                <circle cx="35" cy="25" r="4" fill="#e2e8f0" opacity="0.85" />
+                <!-- 홀로 걷는 사람 실루엣 -->
+                <g fill="#e2e8f0" opacity="0.82">
+                    <circle cx="82" cy="112" r="8.5" />
+                    <path d="M74,124 C78,122 86,122 90,125 L94,158 L104,196 L96,198 L85,165 L75,198 L67,196 L76,156 Z" />
+                    <path d="M75,127 L64,152 L70,155 L79,134 Z" />
+                </g>
+                <line x1="15" y1="200" x2="145" y2="200" stroke="#94a3b8" stroke-width="1" opacity="0.5" />
+            </svg>
+        </div>
+
+        <!-- 포스터 2: 달의 위상(Moon Phases) & 고독한 풍경 프레임 (우측 상단) -->
+        <div class="collage-poster poster-moon">
+            <div class="poster-meta">FIG. 02 // LUNAR PHASE</div>
+            <svg viewBox="0 0 200 180" class="poster-svg">
+                <!-- 5단계 달의 위상 배열 -->
+                <g transform="translate(0, 34)">
+                    <!-- 초승달 -->
+                    <path d="M28,12 A10,10 0 1,0 28,32 A7.5,10 0 1,1 28,12 Z" fill="#e2e8f0" opacity="0.7" />
+                    <!-- 상현달 -->
+                    <path d="M64,12 A10,10 0 0,0 64,32 Z" fill="#e2e8f0" opacity="0.8" />
+                    <!-- 보름달 (네온 글로우) -->
+                    <circle cx="100" cy="22" r="10.5" fill="#e2e8f0" />
+                    <circle cx="100" cy="22" r="15" fill="none" stroke="#a78bfa" stroke-width="0.8" opacity="0.6" />
+                    <!-- 하현달 -->
+                    <path d="M136,12 A10,10 0 0,1 136,32 Z" fill="#e2e8f0" opacity="0.8" />
+                    <!-- 그믐달 -->
+                    <path d="M172,12 A10,10 0 1,1 172,32 A7.5,10 0 1,0 172,12 Z" fill="#e2e8f0" opacity="0.7" />
+                </g>
+                <!-- 고독한 밤나무 & 언덕 실루엣 -->
+                <path d="M0,155 Q70,138 130,148 T200,142 L200,180 L0,180 Z" fill="#090a0f" opacity="0.85" />
+                <g stroke="#cbd5e1" stroke-linecap="round" fill="none" opacity="0.65">
+                    <path d="M52,146 L52,102" stroke-width="2" />
+                    <path d="M52,124 L38,110 M52,118 L66,104 M52,112 L42,96 M52,108 L60,92" stroke-width="1.2" />
+                    <path d="M38,110 L32,104 M66,104 L73,99" stroke-width="0.9" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- 포스터 3: 빛나는 잔상(Glowing Silhouette) 연속 프레임 (좌측 하단) -->
+        <div class="collage-poster poster-glow-seq">
+            <div class="poster-meta">FIG. 03 // AFTERIMAGE</div>
+            <div class="silhouette-sequence">
+                <!-- 흐릿한 잔상 인물 1 -->
+                <svg viewBox="0 0 50 130" class="seq-figure seq-dim">
+                    <circle cx="25" cy="22" r="7" />
+                    <path d="M14,35 C14,31 36,31 36,35 L38,82 L32,82 L30,122 L20,122 L18,82 L12,82 Z" />
+                </svg>
+                <!-- 강렬하게 하얗게 발광하는 핵심 인물 2 -->
+                <svg viewBox="0 0 50 130" class="seq-figure seq-lit">
+                    <circle cx="25" cy="22" r="7" />
+                    <path d="M14,35 C14,31 36,31 36,35 L38,82 L32,82 L30,122 L20,122 L18,82 L12,82 Z" />
+                </svg>
+                <!-- 희미해지는 잔상 인물 3 -->
+                <svg viewBox="0 0 50 130" class="seq-figure seq-fade">
+                    <circle cx="25" cy="22" r="7" />
+                    <path d="M14,35 C14,31 36,31 36,35 L38,82 L32,82 L30,122 L20,122 L18,82 L12,82 Z" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- 포스터 4: 거친 질감의 빈티지 스텐실 아트 & 야생화 실루엣 (우측 하단) -->
+        <div class="collage-poster poster-stencil">
+            <div class="stencil-texture"></div>
+            <div class="stencil-text">
+                <span>STILL</span>
+                <span>ECHOES</span>
+                <small>03:40 AM</small>
+            </div>
+            <!-- 흐릿한 야생화 실루엣 SVG -->
+            <svg viewBox="0 0 120 160" class="wildflower-svg">
+                <g stroke="#e2e8f0" fill="none" stroke-width="1.3" opacity="0.65">
+                    <path d="M60,155 Q56,105 64,52" />
+                    <path d="M59,120 Q42,108 36,92" />
+                    <path d="M60,96 Q78,84 84,68" />
+                    <!-- 야생화 꽃잎 실루엣 -->
+                    <circle cx="64" cy="46" r="4" fill="#a78bfa" opacity="0.7" />
+                    <ellipse cx="64" cy="36" rx="3" ry="7" fill="#e2e8f0" opacity="0.5" />
+                    <ellipse cx="73" cy="46" rx="7" ry="3" fill="#e2e8f0" opacity="0.5" />
+                    <ellipse cx="55" cy="46" rx="7" ry="3" fill="#e2e8f0" opacity="0.5" />
+                    <ellipse cx="64" cy="56" rx="3" ry="7" fill="#e2e8f0" opacity="0.5" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- 보조 미니 프레임 5: 중앙 상단 배후 콜라주 스탬프 프레임 -->
+        <div class="collage-poster poster-mini-tag">
+            <span>SIDE A // ANALOG TAPE</span>
+            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         [레이어 3] 회전하는 대형 LP & 사운드웨이브 + 하단 이퀄라이저 (z-index: -1)
+         ====================================================================== -->
+    <div class="bg-layer-3" aria-hidden="true">
+        <!-- 반투명 대형 바이닐(LP) 레코드판 -->
+        <div class="bg-giant-lp lp-left"></div>
+        <div class="bg-giant-lp lp-right"></div>
+
+        <!-- 얇은 블루-퍼플 사운드웨이브 곡선 (SVG) -->
         <svg class="soundwave-svg" viewBox="0 0 1440 360" preserveAspectRatio="none">
             <defs>
-                <linearGradient id="waveSilverViolet" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0" />
-                    <stop offset="28%" stop-color="#94a3b8" stop-opacity="0.32" />
-                    <stop offset="68%" stop-color="#8b5cf6" stop-opacity="0.36" />
-                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
-                </linearGradient>
-                <linearGradient id="waveCobaltSilver" x1="0%" y1="0%" x2="100%" y2="0%">
+                <linearGradient id="waveBluePurple" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#60a5fa" stop-opacity="0" />
-                    <stop offset="35%" stop-color="#60a5fa" stop-opacity="0.26" />
-                    <stop offset="72%" stop-color="#a78bfa" stop-opacity="0.28" />
-                    <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0" />
+                    <stop offset="30%" stop-color="#60a5fa" stop-opacity="0.34" />
+                    <stop offset="70%" stop-color="#8b5cf6" stop-opacity="0.36" />
+                    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
                 </linearGradient>
             </defs>
-            <path class="wave-curve c1" d="M-100,190 C240,80 560,300 900,170 C1180,60 1350,250 1560,160" fill="none" stroke="url(#waveSilverViolet)" stroke-width="1.5" />
-            <path class="wave-curve c2" d="M-100,220 C310,310 620,100 960,210 C1230,300 1380,120 1560,200" fill="none" stroke="url(#waveCobaltSilver)" stroke-width="1.2" />
-            <path class="wave-curve c3" d="M-100,160 C260,260 590,120 920,230 C1200,320 1360,150 1560,180" fill="none" stroke="url(#waveSilverViolet)" stroke-width="0.9" />
+            <path class="wave-curve c1" d="M-100,190 C240,80 560,300 900,170 C1180,60 1350,250 1560,160" fill="none" stroke="url(#waveBluePurple)" stroke-width="1.4" />
+            <path class="wave-curve c2" d="M-100,225 C310,315 620,105 960,215 C1230,305 1380,125 1560,205" fill="none" stroke="url(#waveBluePurple)" stroke-width="1" />
         </svg>
 
-        <!-- 2-B. 화면 하단 모노크롬 & 블루 네온 이퀄라이저 바 -->
+        <!-- 하단 은은한 주파수 이퀄라이저 바 -->
         <div class="spectrum-equalizer">
             <span></span><span></span><span></span><span></span><span></span><span></span>
             <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -64,13 +165,6 @@
             <span></span><span></span><span></span><span></span><span></span><span></span>
             <span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
-
-        <!-- 3. 부유하는 유리 링 & 음파 파동(Pulse) -->
-        <div class="glass-ring ring-center"></div>
-        <div class="glass-ring ring-left"></div>
-        <div class="glass-ring ring-right"></div>
-        <div class="sonic-pulse pulse-1"></div>
-        <div class="sonic-pulse pulse-2"></div>
     </div>
 
     <!-- ======================================================================
@@ -80,8 +174,8 @@
         
         <!-- 1. 헤더 영역: 차분한 타이틀과 서브 카피만 배치 -->
         <header class="lounge-header">
-            <h1>플레이리스트 추천</h1>
-            <p class="header-subcopy">플레이리스트 추천 // 무채색 밤을 채우는 깊은 울림</p>
+            <h1>MIDNIGHT FREQUENCY</h1>
+            <p class="header-subcopy">MIDNIGHT FREQUENCY // 무채색 밤을 채우는 깊은 울림</p>
         </header>
 
         <!-- 2. 메인 영역: <section> 안에 3개의 독립된 트랙 <article> 카드 -->
@@ -127,7 +221,6 @@
                     </div>
                 </div>
 
-                <!-- 카드 하단 LOW · MID · HIGH 주파수 인디케이터 & 프로그레스 바 -->
                 <div class="card-audio-footer">
                     <div class="freq-bars" aria-label="주파수 밸런스">
                         <div class="freq-item">
@@ -163,7 +256,6 @@
                     <span class="mono-tag">WARM MID</span>
                 </div>
 
-                <!-- 컬러 앨범 커버(딥블루-마젠타) + 360도 회전 LP 디스크 -->
                 <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="vinyl-showcase" title="YouTube에서 homesweethome 감상하기">
                     <div class="album-jacket jacket-blue-magenta">
                         <img src="song2.jpg" alt="카더가든 - homesweethome 앨범 커버" onerror="this.style.display='none'">
@@ -231,7 +323,6 @@
                     <span class="mono-tag">SUBWOOFER</span>
                 </div>
 
-                <!-- 컬러 앨범 커버(실버-에메랄드) + 360도 회전 LP 디스크 -->
                 <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="vinyl-showcase" title="YouTube에서 Am I Dreaming 감상하기">
                     <div class="album-jacket jacket-silver-emerald">
                         <img src="song3.jpg" alt="A$AP Rocky - Am I Dreaming 앨범 커버" onerror="this.style.display='none'">
