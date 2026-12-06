@@ -1,34 +1,31 @@
-/* ==========================================================================
-   전역 테마 색상 변수 (:root)
-   - 색상 변경 시 아래 변수 값만 수정하면 전체 페이지 색감이 함께 바뀝니다.
-   ========================================================================== */
+/* [수정 위치: 전역 색상 변수] 아래 hex/rgba 값을 바꾸면 배경, 포인트 색, 글자색이 함께 변경됩니다. */
 :root {
-  /* 배경 그라데이션 (짙은 미드나잇 네이비 ~ 차콜) */
+  /* 배경 위->아래 그라데이션 색 (짙은 미드나잇 네이비 ~ 차콜) */
   --bg-top: #0b101d;
   --bg-mid: #111827;
   --bg-bottom: #181c28;
 
-  /* 카드 및 개인 의견 영역 배경색 */
+  /* 카드 및 나의 의견 박스 배경색 */
   --card-bg: rgba(23, 29, 45, 0.82);
   --card-bg-hover: rgba(29, 37, 58, 0.92);
   --opinion-bg: rgba(14, 19, 31, 0.62);
 
-  /* 포인트 컬러 (소프트 라벤더 / 은은한 앰버) */
+  /* 포인트 컬러: 소프트 라벤더 / 은은한 앰버 (앰버 강조 시 --accent-primary를 #e0b084로 변경 가능) */
   --accent-primary: #b8a9e8;
   --accent-secondary: #d4b895;
 
-  /* 카드 테두리 및 부드러운 그림자 글로우 */
+  /* 카드 테두리 및 부드러운 그림자 빛 */
   --card-border: rgba(184, 169, 232, 0.16);
   --card-border-hover: rgba(184, 169, 232, 0.42);
   --ambient-glow: rgba(184, 169, 232, 0.13);
 
-  /* 텍스트 컬러 (눈이 편안한 아이보리·미색 계열) */
+  /* 텍스트 컬러: 아이보리·미색 계열 */
   --text-main: #f3f1ec;
   --text-body: #dad7d0;
   --text-muted: #9fa3b5;
 }
 
-/* 기본 초기화 및 부드러운 스크롤 */
+/* 기본 여백 초기화 및 부드러운 스크롤 */
 html {
   scroll-behavior: smooth;
 }
@@ -39,7 +36,7 @@ html {
   padding: 0;
 }
 
-/* 밤길 그라데이션 배경 및 가벼운 Sans-serif 타이포그래피 */
+/* [수정 위치: 전체 배경 그라데이션 및 기본 폰트/자간/줄간격] */
 body {
   min-height: 100vh;
   background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
@@ -66,7 +63,7 @@ body::before {
   z-index: 0;
 }
 
-/* 전체 레이아웃 컨테이너: 화면 전체 높이 + 세로 중앙 정렬 */
+/* [수정 위치: 전체 컨테이너 레이아웃] min-height 100vh + 세로 중앙 정렬 및 진입 fade-in */
 .container {
   position: relative;
   z-index: 1;
@@ -78,7 +75,7 @@ body::before {
   animation: gentleFadeIn 1.05s ease-out forwards;
 }
 
-/* 상단 헤더 스타일 */
+/* [수정 위치: 상단 헤더 및 메인 제목 h1 투명도/자간/크기] */
 .site-header {
   text-align: center;
   margin-bottom: 50px;
@@ -114,7 +111,7 @@ body::before {
   letter-spacing: 0.04em;
 }
 
-/* 세 곡 카드 세로 배치 영역 */
+/* [수정 위치: 세 곡 카드 최대 폭 및 카드 간 세로 간격(gap)] */
 .playlist-main {
   width: 100%;
   max-width: 780px;
@@ -124,7 +121,7 @@ body::before {
   gap: 32px;
 }
 
-/* 개별 트랙 카드 스타일 */
+/* [수정 위치: 트랙 카드 모양, 안쪽 여백(padding), 그림자 및 transition 시간] */
 .track-card {
   width: 100%;
   display: flex;
@@ -139,7 +136,7 @@ body::before {
   transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
 }
 
-/* 카드 호버 인터랙션 */
+/* [수정 위치: 카드 hover 시 움직임(translateY/scale) 및 빛 효과] */
 .track-card:hover {
   transform: translateY(-3px) scale(1.015);
   background-color: var(--card-bg-hover);
@@ -147,7 +144,7 @@ body::before {
   box-shadow: 0 24px 55px rgba(4, 7, 15, 0.68), 0 0 38px rgba(184, 169, 232, 0.22);
 }
 
-/* 썸네일 영역 */
+/* [수정 위치: 썸네일 가로 폭(flex-basis) 및 비율(aspect-ratio)] */
 .track-media {
   flex: 0 0 210px;
   display: flex;
@@ -155,6 +152,7 @@ body::before {
   justify-content: center;
 }
 
+/* 썸네일 이미지 스타일: 정사각형 크롭 및 테두리/그림자 */
 .track-thumbnail {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -193,6 +191,7 @@ body::before {
   letter-spacing: 0.08em;
 }
 
+/* [수정 위치: 곡 제목(h2) 폰트 크기·굵기·색상] */
 .track-title {
   font-size: 1.35rem;
   font-weight: 400;
@@ -207,7 +206,7 @@ body::before {
   color: var(--text-muted);
 }
 
-/* 노래 소개 및 나의 의견 */
+/* 노래 소개 및 나의 의견 블록 */
 .track-block {
   display: flex;
   flex-direction: column;
@@ -229,6 +228,7 @@ body::before {
   line-height: 1.78;
 }
 
+/* [수정 위치: 나의 의견 영역 배경·왼쪽 강조선·여백] */
 .track-opinion {
   background-color: var(--opinion-bg);
   border-left: 2px solid var(--accent-primary);
@@ -243,7 +243,7 @@ body::before {
   line-height: 1.78;
 }
 
-/* 유튜브 링크 버튼 */
+/* [수정 위치: 유튜브 버튼 스타일 및 hover 색상] */
 .track-actions {
   margin-top: 4px;
   display: flex;
@@ -272,7 +272,7 @@ body::before {
   transform: translateY(-1px);
 }
 
-/* 하단 푸터 */
+/* 하단 푸터 스타일 */
 .site-footer {
   margin-top: 56px;
   text-align: center;
@@ -298,7 +298,7 @@ body::before {
   color: var(--accent-primary);
 }
 
-/* 진입 시 부드러운 Fade-in */
+/* 페이지 진입 fade-in 애니메이션 */
 @keyframes gentleFadeIn {
   0% {
     opacity: 0;
@@ -310,7 +310,7 @@ body::before {
   }
 }
 
-/* 반응형 레이아웃 */
+/* [수정 위치: 화면 너비 680px 이하 모바일/좁은 창 반응형 레이아웃] */
 @media (max-width: 680px) {
   .track-card {
     flex-direction: column;
