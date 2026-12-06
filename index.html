@@ -23,12 +23,13 @@
     
     <!-- 상단 헤더 영역: 메인 타이틀 및 플레이리스트 소개 -->
     <header class="playlist-header fade-in">
-      <p class="archive-tag">ANALOG SOUND ARCHIVE · 001</p>
+      <p class="archive-tag">-ANALOGUE PALETTE ARCHIVE-</p>
       <h1 class="main-title">MY PLAYLIST</h1>
       
       <!-- [직접 입력] 플레이리스트 전체를 소개하는 문구를 아래 <p> 태그 안에 수정해서 입력하세요 -->
       <p class="subtitle">
-        오래된 필름 사진처럼 마음속에 잔잔하게 남은 세 곡의 기록.
+        당신의 오늘 하루는 어떤 색인가요?<br>
+        그날의 기분을 따라 들으면 좋을 세 가지 색의 노래들
       </p>
     </header>
 
@@ -37,6 +38,7 @@
       
       <!-- ==================== 첫 번째 곡 섹션 (흑백 필름 분위기) ==================== -->
       <section class="song-card card-track-1 fade-in" aria-labelledby="track-1-title">
+        <div class="card-accent-bar" aria-hidden="true"></div>
         <div class="card-inner">
           <div class="thumbnail-wrapper">
             <img src="song.4.jpg" alt="noizu - slay to the rhythm 썸네일" class="song-thumbnail">
@@ -45,8 +47,11 @@
 
           <div class="song-content">
             <div class="song-header">
-              <span class="mood-badge">MONOCHROME FILM</span>
-              <h2 id="track-1-title" class="song-title">slay to the rhythm</h2>
+              <div class="meta-row">
+  <span class="mood-badge">CRIMSON BURGUNDY</span>
+  <span class="vibe-tag">#MIDNIGHT_GROOVE</span>
+</div>
+              <h2 id="track-1-title" class="song-title">Slay to the rhythm</h2>
               <p class="artist-name">noizu</p>
             </div>
 
@@ -80,6 +85,7 @@
 
       <!-- ==================== 두 번째 곡 섹션 (여름날의 나른한 블루 분위기) ==================== -->
       <section class="song-card card-track-2 fade-in" aria-labelledby="track-2-title">
+        <div class="card-accent-bar" aria-hidden="true"></div>
         <div class="card-inner">
           <div class="thumbnail-wrapper">
             <img src="song.5.jpg" alt="주혜린 - 미친 건가 썸네일" class="song-thumbnail">
@@ -88,7 +94,10 @@
 
           <div class="song-content">
             <div class="song-header">
-              <span class="mood-badge">LAZY SUMMER BLUE</span>
+              <div class="meta-row">
+  <span class="mood-badge">OLIVE SAGE</span>
+  <span class="vibe-tag">#QUIET_WARMTH</span>
+</div>
               <h2 id="track-2-title" class="song-title">미친 건가</h2>
               <p class="artist-name">주혜린</p>
             </div>
@@ -122,6 +131,7 @@
 
       <!-- ==================== 세 번째 곡 섹션 (몽환적이고 빈티지한 빛 번짐 분위기) ==================== -->
       <section class="song-card card-track-3 fade-in" aria-labelledby="track-3-title">
+        <div class="card-accent-bar" aria-hidden="true"></div>
         <div class="card-inner">
           <div class="thumbnail-wrapper">
             <img src="song.2.jpg" alt="박진휘 - 나태함과 여름밤 썸네일" class="song-thumbnail">
@@ -130,7 +140,10 @@
 
           <div class="song-content">
             <div class="song-header">
-              <span class="mood-badge">DREAMY SUMMER NIGHT</span>
+              <div class="meta-row">
+  <span class="mood-badge">DUSTY MIST BLUE</span>
+  <span class="vibe-tag">#SUMMER_IDLENESS</span>
+</div>
               <h2 id="track-3-title" class="song-title">나태함과 여름밤</h2>
               <p class="artist-name">박진휘</p>
             </div>
@@ -173,4 +186,6 @@
 
   </div>
 </body>
+<div class="ambient-glow" aria-hidden="true"></div>
+
 </html>
