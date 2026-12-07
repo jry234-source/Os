@@ -1,0 +1,847 @@
+/* ==========================================================================
+   [커스터마이징 가이드]
+   :root 변수를 수정하면 스모키 무채색 베이스와 딥 블루·바이올렛 네온 강도를 조절할 수 있습니다.
+   ========================================================================== */
+:root {
+    --bg-charcoal: #090a0f;
+    --bg-smoky: #161822;
+
+    --silver-white: #e2e8f0;
+    --cool-gray: #94a3b8;
+    --smoky-gray: #64748b;
+    --deep-charcoal: #0f111a;
+
+    --cobalt-blue: #60a5fa;
+    --slate-blue: #3b82f6;
+    --neon-violet: #8b5cf6;
+    --deep-violet: #7c3aed;
+    --smoky-lavender: #a78bfa;
+
+    --card-bg: rgba(15, 17, 26, 0.75);
+    --card-border: rgba(167, 139, 250, 0.22);
+}
+
+/* ==========================================================================
+   1. 기본 초기화 및 스모키 차콜 베이스
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--silver-white);
+    background: radial-gradient(circle at 50% 40%, var(--bg-smoky) 0%, var(--bg-charcoal) 85%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.65;
+}
+
+/* ==========================================================================
+   [레이어 1] 베이스 & 오로라 네온 라이트 + 필름 그레인 (z-index: -3)
+   ========================================================================== */
+.bg-layer-1 {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.nebula-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.26;
+    will-change: transform;
+}
+
+.orb-slate {
+    width: 560px;
+    height: 560px;
+    top: -10%;
+    left: -6%;
+    background: radial-gradient(circle, var(--slate-blue) 0%, transparent 70%);
+    animation: driftOrb1 15s ease-in-out infinite alternate;
+}
+
+.orb-violet {
+    width: 620px;
+    height: 620px;
+    bottom: -14%;
+    right: -6%;
+    background: radial-gradient(circle, var(--deep-violet) 0%, transparent 70%);
+    animation: driftOrb2 15s ease-in-out infinite alternate;
+}
+
+.orb-lavender {
+    width: 480px;
+    height: 480px;
+    top: 25%;
+    left: 42%;
+    background: radial-gradient(circle, var(--smoky-lavender) 0%, transparent 70%);
+    animation: driftOrb3 15s ease-in-out infinite alternate;
+}
+
+.film-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+
+@keyframes driftOrb1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(130px, 90px) scale(1.14); }
+}
+
+@keyframes driftOrb2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-140px, -85px) scale(1.16); }
+}
+
+@keyframes driftOrb3 {
+    0% { transform: translate(-15%, -10%) scale(0.95); }
+    100% { transform: translate(18%, 15%) scale(1.12); }
+}
+
+/* ==========================================================================
+   [레이어 2] 수직 바코드 스트라이프 & 몽환적 자연·천체 그래픽 콜라주 (z-index: -2)
+   ========================================================================== */
+.bg-layer-2 {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* 좌우 여백 불규칙한 두께의 반투명 수직 바코드 스트라이프 */
+.barcode-wall {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 150px;
+    opacity: 0.14;
+    background-image: repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.9) 0px,
+        rgba(0, 0, 0, 0.9) 3px,
+        transparent 3px,
+        transparent 7px,
+        rgba(226, 232, 240, 0.45) 7px,
+        rgba(226, 232, 240, 0.45) 8px,
+        transparent 8px,
+        transparent 14px,
+        rgba(0, 0, 0, 0.85) 14px,
+        rgba(0, 0, 0, 0.85) 20px,
+        transparent 20px,
+        transparent 25px,
+        rgba(167, 139, 250, 0.4) 25px,
+        rgba(167, 139, 250, 0.4) 27px,
+        transparent 27px,
+        transparent 36px
+    );
+    mask-image: linear-gradient(to bottom, transparent 5%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 1) 70%, transparent 95%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 5%, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 1) 70%, transparent 95%);
+}
+
+.barcode-left { left: 1.5vw; }
+.barcode-right { right: 1.5vw; transform: scaleX(-1); }
+
+/* 미세한 영문 타이포그래피 스탬프 워터마크 */
+.typo-watermark {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    color: var(--silver-white);
+    opacity: 0.14;
+}
+
+.wm-tl { top: 24px; left: 28px; }
+.wm-br { bottom: 24px; right: 28px; }
+
+/* 로파이 아트 포스터 액자 공통 스타일 */
+.collage-poster {
+    position: absolute;
+    background: rgba(15, 17, 26, 0.56);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 22px rgba(96, 165, 250, 0.08);
+    padding: 10px;
+    opacity: 0.42;
+    filter: blur(0.4px);
+    will-change: transform;
+}
+
+.poster-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    color: var(--cool-gray);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.12);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+}
+
+.poster-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 1. 달의 위상(Moon Phases) & 천체 궤도 프레임 (좌측 상단) */
+.poster-celestial {
+    top: 7%;
+    left: 3.2%;
+    width: 185px;
+    animation: posterFloat1 11.5s ease-in-out infinite alternate;
+}
+
+/* 2. 야생화 & 보태니컬 실루엣 라인 아트 프레임 (우측 상단) */
+.poster-botanical {
+    top: 6%;
+    right: 3.2%;
+    width: 195px;
+    animation: posterFloat2 13.5s ease-in-out infinite alternate;
+}
+
+/* 3. 추상 모션 블러 & 빛 잔상(Light Trail) 프레임 (좌측 하단) */
+.poster-light-trail {
+    bottom: 9%;
+    left: 3.8%;
+    width: 195px;
+    animation: posterFloat3 12s ease-in-out infinite alternate;
+}
+
+.trail-canvas {
+    position: relative;
+    width: 100%;
+    height: 124px;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(15, 17, 26, 0.9), rgba(59, 130, 246, 0.14));
+}
+
+.trail-streak {
+    position: absolute;
+    left: -20%;
+    width: 140%;
+    height: 14px;
+    border-radius: 999px;
+    filter: blur(8px);
+}
+
+.streak-white {
+    top: 26%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), rgba(226, 232, 240, 0.4), transparent);
+    transform: rotate(-6deg);
+    animation: trailSweep 6s ease-in-out infinite alternate;
+}
+
+.streak-violet {
+    top: 52%;
+    height: 18px;
+    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.85), rgba(167, 139, 250, 0.5), transparent);
+    transform: rotate(4deg);
+    animation: trailSweep 7.5s ease-in-out infinite alternate-reverse;
+}
+
+.streak-blue {
+    top: 74%;
+    height: 10px;
+    background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.75), transparent);
+    transform: rotate(-3deg);
+    animation: trailSweep 5.5s ease-in-out infinite alternate;
+}
+
+.trail-wave-svg {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes trailSweep {
+    0% { transform: translateX(-16px) rotate(-5deg); opacity: 0.55; }
+    100% { transform: translateX(16px) rotate(4deg); opacity: 1; }
+}
+
+/* 4. 밤의 창문 아치 & 스텐실 타이포 프레임 (우측 하단) */
+.poster-arch-stencil {
+    bottom: 8%;
+    right: 3.8%;
+    width: 185px;
+    animation: posterFloat4 14.5s ease-in-out infinite alternate;
+}
+
+.arch-stage {
+    position: relative;
+    width: 100%;
+    height: 192px;
+    overflow: hidden;
+}
+
+.arch-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.arch-stencil-typo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.15;
+    letter-spacing: 0.14em;
+    color: var(--silver-white);
+    opacity: 0.72;
+    filter: blur(0.45px);
+    text-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
+}
+
+.arch-stencil-typo small {
+    font-size: 0.52rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--cobalt-blue);
+    margin-top: 8px;
+}
+
+@keyframes posterFloat1 {
+    0% { transform: translateY(0px) rotate(-1.5deg); }
+    100% { transform: translateY(-18px) rotate(1deg); }
+}
+@keyframes posterFloat2 {
+    0% { transform: translateY(0px) rotate(1.5deg); }
+    100% { transform: translateY(18px) rotate(-1deg); }
+}
+@keyframes posterFloat3 {
+    0% { transform: translateY(0px) rotate(1deg); }
+    100% { transform: translateY(-16px) rotate(-1.5deg); }
+}
+@keyframes posterFloat4 {
+    0% { transform: translateY(0px) rotate(-1deg); }
+    100% { transform: translateY(16px) rotate(1.5deg); }
+}
+
+/* ==========================================================================
+   [레이어 3] 회전하는 대형 LP & 사운드웨이브 + 하단 이퀄라이저 (z-index: -1)
+   ========================================================================== */
+.bg-layer-3 {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-giant-lp {
+    position: absolute;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgba(9, 10, 15, 0.95) 9%, rgba(167, 139, 250, 0.35) 10%, rgba(96, 165, 250, 0.25) 20%, transparent 21%),
+        repeating-radial-gradient(circle, rgba(226, 232, 240, 0.12) 0px, rgba(226, 232, 240, 0.12) 1px, transparent 2px, transparent 6px);
+    border: 1px solid rgba(226, 232, 240, 0.15);
+    opacity: 0.2;
+}
+
+.lp-left {
+    width: 440px;
+    height: 440px;
+    top: -130px;
+    left: 12%;
+    animation: spin 34s linear infinite;
+}
+
+.lp-right {
+    width: 500px;
+    height: 500px;
+    bottom: -160px;
+    right: 12%;
+    animation: spin 40s linear infinite reverse;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.soundwave-svg {
+    position: absolute;
+    top: 49%;
+    left: -5%;
+    width: 110%;
+    height: 320px;
+    transform: translateY(-50%);
+    filter: blur(0.5px);
+}
+
+.c1 { animation: waveGlide1 12s ease-in-out infinite alternate; }
+.c2 { animation: waveGlide2 15s ease-in-out infinite alternate; }
+
+@keyframes waveGlide1 {
+    0% { transform: translateX(-25px) scaleY(0.92); }
+    100% { transform: translateX(25px) scaleY(1.12); }
+}
+@keyframes waveGlide2 {
+    0% { transform: translateX(28px) scaleY(1.1); }
+    100% { transform: translateX(-28px) scaleY(0.88); }
+}
+
+.spectrum-equalizer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 84px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 0 14px;
+    opacity: 0.22;
+    transition: opacity 0.45s ease;
+}
+
+.spectrum-equalizer span {
+    flex: 1;
+    height: 22px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(to top, rgba(226, 232, 240, 0.65) 0%, var(--cobalt-blue) 60%, var(--neon-violet) 100%);
+    animation: eqHeavyFlow 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+.spectrum-equalizer span:nth-child(2n) { animation-duration: 1.7s; animation-delay: 0.25s; }
+.spectrum-equalizer span:nth-child(3n) { animation-duration: 2.5s; animation-delay: 0.6s; }
+.spectrum-equalizer span:nth-child(4n) { animation-duration: 1.9s; animation-delay: 0.9s; }
+.spectrum-equalizer span:nth-child(5n) { animation-duration: 2.8s; animation-delay: 0.4s; }
+
+body:has(.track-card:hover) .spectrum-equalizer {
+    opacity: 0.38;
+}
+
+@keyframes eqHeavyFlow {
+    0% { height: 12px; opacity: 0.4; }
+    50% { height: 68px; opacity: 0.9; }
+    100% { height: 26px; opacity: 0.6; }
+}
+
+/* ==========================================================================
+   [전경 콘텐츠] 전체 레이아웃 컨테이너 & 헤더
+   ========================================================================== */
+.container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 24px 48px;
+}
+
+.lounge-header {
+    text-align: center;
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: focusIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lounge-header h1 {
+    font-size: 2.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--silver-white);
+    text-shadow: 0 0 28px rgba(96, 165, 250, 0.3), 0 0 48px rgba(139, 92, 246, 0.22);
+    margin-bottom: 10px;
+}
+
+.header-subcopy {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--cool-gray);
+}
+
+/* ==========================================================================
+   메인 트랙 섹션 (<section> & gap: 26px) & 카드 (<article>)
+   ========================================================================== */
+.playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    width: 100%;
+}
+
+.track-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 
+        0 18px 40px rgba(0, 0, 0, 0.58),
+        0 0 28px rgba(96, 165, 250, 0.08),
+        0 0 36px rgba(139, 92, 246, 0.08),
+        inset 0 1px 0 rgba(226, 232, 240, 0.08);
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+
+    opacity: 0;
+    animation: focusIn 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.track-card:nth-child(1) { animation-delay: 0.12s; }
+.track-card:nth-child(2) { animation-delay: 0.26s; }
+.track-card:nth-child(3) { animation-delay: 0.4s; }
+
+.track-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 
+        0 24px 48px rgba(0, 0, 0, 0.68),
+        0 0 36px rgba(96, 165, 250, 0.26),
+        0 0 48px rgba(139, 92, 246, 0.26),
+        inset 0 1px 0 rgba(226, 232, 240, 0.18);
+}
+
+.track-top-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+.mono-meta { color: var(--cool-gray); }
+
+.mono-tag {
+    color: var(--cobalt-blue);
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(96, 165, 250, 0.08);
+    border: 1px solid rgba(96, 165, 250, 0.24);
+}
+
+/* ==========================================================================
+   컬러 앨범 커버 & 튀어나와 360도 회전하는 LP 디스크
+   ========================================================================== */
+.vinyl-showcase {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 132px;
+    margin-bottom: 18px;
+    text-decoration: none;
+}
+
+.album-jacket {
+    position: relative;
+    z-index: 2;
+    width: 132px;
+    height: 132px;
+    border-radius: 14px;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jacket-cyan-violet {
+    background: 
+        linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(139, 92, 246, 0.55)),
+        conic-gradient(from 45deg at 50% 50%, #0ea5e9, #8b5cf6, #38bdf8, #312e81, #0ea5e9);
+}
+
+.jacket-blue-magenta {
+    background: 
+        linear-gradient(135deg, rgba(37, 99, 235, 0.5), rgba(236, 72, 153, 0.55)),
+        conic-gradient(from 135deg at 50% 50%, #1d4ed8, #ec4899, #6366f1, #831843, #1d4ed8);
+}
+
+.jacket-silver-emerald {
+    background: 
+        linear-gradient(135deg, rgba(226, 232, 240, 0.35), rgba(16, 185, 129, 0.55)),
+        conic-gradient(from 225deg at 50% 50%, #cbd5e1, #10b981, #0f766e, #475569, #cbd5e1);
+}
+
+.album-jacket img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.92;
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vinyl-slide {
+    position: absolute;
+    left: 68px;
+    z-index: 1;
+    width: 122px;
+    height: 122px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spinning-record {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #090a0f 11%, rgba(255, 255, 255, 0.45) 12%, rgba(255, 255, 255, 0.45) 13.5%, transparent 14%),
+        conic-gradient(from 20deg, transparent 0deg, rgba(255, 255, 255, 0.16) 35deg, transparent 70deg, transparent 180deg, rgba(255, 255, 255, 0.14) 215deg, transparent 250deg),
+        repeating-radial-gradient(circle, rgba(255, 255, 255, 0.06) 0px, rgba(255, 255, 255, 0.06) 1.5px, transparent 2.5px, transparent 5px),
+        radial-gradient(circle, #18181b 0%, #050507 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.75);
+    animation: spin 8s linear infinite;
+}
+
+.spinning-record::after {
+    content: "";
+    position: absolute;
+    inset: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    mask-image: radial-gradient(circle, transparent 24%, black 26%);
+    -webkit-mask-image: radial-gradient(circle, transparent 24%, black 26%);
+}
+
+.label-cyan-violet::after { background: linear-gradient(135deg, #38bdf8, #8b5cf6); }
+.label-blue-magenta::after { background: linear-gradient(135deg, #3b82f6, #ec4899); }
+.label-silver-emerald::after { background: linear-gradient(135deg, #e2e8f0, #10b981); }
+
+.track-card:hover .vinyl-slide { transform: translateX(26px); }
+.track-card:hover .spinning-record {
+    animation-duration: 3s;
+    box-shadow: 0 12px 28px rgba(96, 165, 250, 0.25);
+}
+.track-card:hover .album-jacket {
+    filter: saturate(1.25) brightness(1.1);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 14px 32px rgba(96, 165, 250, 0.28);
+}
+.track-card:hover .album-jacket img {
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+/* ==========================================================================
+   곡 타이틀, 본문, 하단 주파수 바 & 푸터
+   ========================================================================== */
+.title-block { margin-bottom: 14px; }
+
+.song-title {
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--silver-white);
+    margin-bottom: 3px;
+}
+
+.artist-name {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--cool-gray);
+}
+
+.subtle-divider {
+    height: 1px;
+    width: 100%;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, rgba(96, 165, 250, 0.35), rgba(139, 92, 246, 0.3), transparent);
+}
+
+.description-area {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex-grow: 1;
+    margin-bottom: 20px;
+}
+
+.text-group h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--smoky-lavender);
+    margin-bottom: 5px;
+}
+
+.note-highlight h3 { color: var(--cobalt-blue); }
+
+.text-group p {
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--cool-gray);
+    line-height: 1.65;
+    word-break: keep-all;
+}
+
+.note-highlight {
+    background: rgba(96, 165, 250, 0.04);
+    border-left: 2px solid rgba(139, 92, 246, 0.45);
+    padding: 10px 12px;
+    border-radius: 0 10px 10px 0;
+}
+
+.note-highlight p {
+    color: var(--silver-white);
+    opacity: 0.92;
+}
+
+.card-audio-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(226, 232, 240, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.freq-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.freq-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.freq-item span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    color: var(--smoky-gray);
+}
+
+.bar-bg {
+    width: 100%;
+    height: 3px;
+    background: rgba(226, 232, 240, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar-val {
+    display: block;
+    height: 100%;
+    width: var(--w);
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cobalt-blue), var(--neon-violet));
+    opacity: 0.8;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.track-card:hover .bar-val {
+    width: 100%;
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(96, 165, 250, 0.5);
+}
+
+.player-bar-link {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-decoration: none;
+}
+
+.progress-rail {
+    width: 100%;
+    height: 3px;
+    background: rgba(226, 232, 240, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cobalt-blue), var(--neon-violet));
+    transition: box-shadow 0.45s ease;
+}
+
+.track-card:hover .progress-fill {
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+}
+
+.player-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+
+.mono-time { color: var(--smoky-gray); }
+.mono-action { color: var(--cool-gray); transition: color 0.45s ease; }
+.track-card:hover .mono-action { color: var(--cobalt-blue); }
+
+.lounge-footer {
+    margin-top: 48px;
+    text-align: center;
+    opacity: 0.4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    color: var(--cool-gray);
+}
+
+@keyframes focusIn {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(16px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0);
+    }
+}
+
+/* 반응형 대응 */
+@media (max-width: 960px) {
+    .playlist-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .lounge-header h1 {
+        font-size: 2.1rem;
+    }
+
+    .collage-poster {
+        opacity: 0.25;
+    }
+}

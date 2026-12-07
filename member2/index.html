@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDNIGHT FREQUENCY // 무채색 밤을 채우는 깊은 울림</title>
+    <!-- 모던 산세리프(Pretendard, Inter) & 깔끔한 모노스페이스(JetBrains Mono) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ======================================================================
+         [레이어 1] 베이스 & 오로라 네온 라이트 + 필름 그레인 (z-index: -3)
+         ====================================================================== -->
+    <div class="bg-layer-1" aria-hidden="true">
+        <div class="nebula-orb orb-slate"></div>
+        <div class="nebula-orb orb-violet"></div>
+        <div class="nebula-orb orb-lavender"></div>
+        <div class="film-grain"></div>
+    </div>
+
+    <!-- ======================================================================
+         [레이어 2] 수직 바코드 스트라이프 & 몽환적 자연·천체 그래픽 콜라주 (z-index: -2)
+         ====================================================================== -->
+    <div class="bg-layer-2" aria-hidden="true">
+        <!-- 좌우 여백 불규칙한 두께의 반투명 수직 바코드 스트라이프 & 영문 스탬프 워터마크 -->
+        <div class="barcode-wall barcode-left"></div>
+        <div class="barcode-wall barcode-right"></div>
+        <span class="typo-watermark wm-tl">ARCHIVE // NO. 042-98</span>
+        <span class="typo-watermark wm-br">LO-FI FREQ &middot; 33&#8531; RPM</span>
+
+        <!-- 포스터 1: 달의 위상(Moon Phases) & 천체 궤도 프레임 (좌측 상단) -->
+        <div class="collage-poster poster-celestial">
+            <div class="poster-meta">FIG. 01 // LUNAR ORBIT</div>
+            <svg viewBox="0 0 180 220" class="poster-svg">
+                <!-- 얇은 천체 원형 궤도 라인 -->
+                <circle cx="90" cy="115" r="68" fill="none" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.55" />
+                <circle cx="90" cy="115" r="46" fill="none" stroke="#a78bfa" stroke-width="0.8" opacity="0.45" />
+                <ellipse cx="90" cy="115" rx="76" ry="26" transform="rotate(-24 90 115)" fill="none" stroke="#60a5fa" stroke-width="0.8" opacity="0.55" />
+                
+                <!-- 상단 5단계 달의 위상 아이콘 배열 -->
+                <g transform="translate(0, 14)">
+                    <!-- 초승달 -->
+                    <path d="M24,10 A8,8 0 1,0 24,26 A6,8 0 1,1 24,10 Z" fill="#e2e8f0" opacity="0.75" />
+                    <!-- 상현달 -->
+                    <path d="M57,10 A8,8 0 0,0 57,26 Z" fill="#e2e8f0" opacity="0.85" />
+                    <!-- 보름달 -->
+                    <circle cx="90" cy="18" r="8.5" fill="#e2e8f0" />
+                    <circle cx="90" cy="18" r="12" fill="none" stroke="#a78bfa" stroke-width="0.7" opacity="0.65" />
+                    <!-- 하현달 -->
+                    <path d="M123,10 A8,8 0 0,1 123,26 Z" fill="#e2e8f0" opacity="0.85" />
+                    <!-- 그믐달 -->
+                    <path d="M156,10 A8,8 0 1,1 156,26 A6,8 0 1,0 156,10 Z" fill="#e2e8f0" opacity="0.75" />
+                </g>
+
+                <!-- 중앙 천체 코어 & 별점 포인트 -->
+                <circle cx="90" cy="115" r="14" fill="none" stroke="#e2e8f0" stroke-width="1.2" opacity="0.8" />
+                <circle cx="90" cy="115" r="4" fill="#60a5fa" opacity="0.9" />
+                <circle cx="38" cy="74" r="2" fill="#e2e8f0" opacity="0.8" />
+                <circle cx="144" cy="154" r="2.5" fill="#a78bfa" opacity="0.85" />
+                <line x1="90" y1="42" x2="90" y2="188" stroke="#e2e8f0" stroke-width="0.5" opacity="0.3" />
+            </svg>
+        </div>
+
+        <!-- 포스터 2: 야생화 & 보태니컬 실루엣 라인 아트 프레임 (우측 상단) -->
+        <div class="collage-poster poster-botanical">
+            <div class="poster-meta">FIG. 02 // NOCTURNE FLORA</div>
+            <svg viewBox="0 0 190 210" class="poster-svg">
+                <defs>
+                    <radialGradient id="floraGlow" cx="50%" cy="45%" r="50%">
+                        <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.28" />
+                        <stop offset="100%" stop-color="#090a0f" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
+                <rect x="0" y="0" width="190" height="210" fill="url(#floraGlow)" />
+                
+                <!-- 밤공기 속 나뭇가지와 가냘픈 들꽃 라인 일러스트 -->
+                <g stroke="#e2e8f0" fill="none" stroke-linecap="round" opacity="0.78">
+                    <!-- 메인 줄기 곡선 -->
+                    <path d="M92,198 Q84,132 104,56" stroke-width="1.3" />
+                    <path d="M68,198 Q62,148 48,104" stroke-width="1" opacity="0.65" />
+                    <path d="M118,198 Q128,154 146,112" stroke-width="1" opacity="0.65" />
+
+                    <!-- 가냘픈 잎사귀 라인 -->
+                    <path d="M90,145 Q66,136 56,122 Q74,126 90,145 Z" stroke-width="0.9" />
+                    <path d="M94,124 Q122,114 134,98 Q114,104 94,124 Z" stroke-width="0.9" />
+                    <path d="M98,96 Q76,84 68,70 Q84,76 98,96 Z" stroke-width="0.9" />
+
+                    <!-- 상단 개화한 야생화 꽃잎 -->
+                    <g transform="translate(104, 52)">
+                        <circle cx="0" cy="0" r="3" fill="#a78bfa" stroke="none" />
+                        <ellipse cx="0" cy="-11" rx="3.2" ry="8" stroke-width="1" />
+                        <ellipse cx="10" cy="-3" rx="8" ry="3.2" transform="rotate(-18 10 -3)" stroke-width="1" />
+                        <ellipse cx="-10" cy="-3" rx="8" ry="3.2" transform="rotate(18 -10 -3)" stroke-width="1" />
+                        <ellipse cx="6" cy="9" rx="3.2" ry="8" transform="rotate(-32 6 9)" stroke-width="1" />
+                        <ellipse cx="-6" cy="9" rx="3.2" ry="8" transform="rotate(32 -6 9)" stroke-width="1" />
+                    </g>
+
+                    <!-- 좌측 작은 꽃봉오리 -->
+                    <g transform="translate(48, 100)">
+                        <circle cx="0" cy="0" r="2.2" fill="#60a5fa" stroke="none" />
+                        <path d="M0,0 Q-6,-8 0,-14 Q6,-8 0,0 Z" stroke-width="0.9" />
+                        <path d="M0,0 Q-10,-2 -12,-9 Q-4,-9 0,0 Z" stroke-width="0.9" />
+                    </g>
+                </g>
+            </svg>
+        </div>
+
+        <!-- 포스터 3: 추상 모션 블러 & 빛 잔상(Light Trail) 프레임 (좌측 하단) -->
+        <div class="collage-poster poster-light-trail">
+            <div class="poster-meta">FIG. 03 // LIGHT TRAIL</div>
+            <div class="trail-canvas">
+                <!-- 하얗고 보랏빛으로 길게 번지며 흔들리는 추상적인 빛의 궤적과 수평 파동 -->
+                <div class="trail-streak streak-white"></div>
+                <div class="trail-streak streak-violet"></div>
+                <div class="trail-streak streak-blue"></div>
+                <svg viewBox="0 0 180 120" class="trail-wave-svg">
+                    <path d="M-10,42 Q45,24 90,44 T190,38" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.75" />
+                    <path d="M-10,64 Q50,82 95,60 T190,66" fill="none" stroke="#a78bfa" stroke-width="1.8" opacity="0.8" />
+                    <path d="M-10,86 Q40,70 88,88 T190,82" fill="none" stroke="#60a5fa" stroke-width="1.2" opacity="0.65" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- 포스터 4: 밤의 창문 아치 & 스텐실 타이포 프레임 (우측 하단) -->
+        <div class="collage-poster poster-arch-stencil">
+            <div class="poster-meta">FIG. 04 // MIDNIGHT ARCH</div>
+            <div class="arch-stage">
+                <!-- 은은한 네온 테두리로 이루어진 아치형 건축 창문 실루엣 -->
+                <svg viewBox="0 0 170 200" class="arch-svg">
+                    <defs>
+                        <linearGradient id="archWindowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.28" />
+                            <stop offset="65%" stop-color="#7c3aed" stop-opacity="0.16" />
+                            <stop offset="100%" stop-color="#090a0f" stop-opacity="0.6" />
+                        </linearGradient>
+                    </defs>
+                    <!-- 외곽 아치 네온 프레임 -->
+                    <path d="M24,188 L24,84 A61,61 0 0,1 146,84 L146,188 Z" fill="url(#archWindowGrad)" stroke="#a78bfa" stroke-width="1.3" opacity="0.85" />
+                    <!-- 내부 아치 창살 디테일 -->
+                    <path d="M34,188 L34,86 A51,51 0 0,1 136,86 L136,188" fill="none" stroke="#e2e8f0" stroke-width="0.7" opacity="0.45" />
+                    <line x1="85" y1="24" x2="85" y2="188" stroke="#94a3b8" stroke-width="0.7" opacity="0.4" />
+                    <line x1="24" y1="112" x2="146" y2="112" stroke="#94a3b8" stroke-width="0.7" opacity="0.4" />
+                    <line x1="24" y1="150" x2="146" y2="150" stroke="#94a3b8" stroke-width="0.7" opacity="0.4" />
+                </svg>
+                <!-- 아치 창문 위에 겹쳐진 흐릿한 빈티지 스텐실 타이포그래피 -->
+                <div class="arch-stencil-typo">
+                    <span>STILL</span>
+                    <span>NOCTURNE</span>
+                    <small>03:40 AM // SILENT CITY</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         [레이어 3] 회전하는 대형 LP & 사운드웨이브 + 하단 이퀄라이저 (z-index: -1)
+         ====================================================================== -->
+    <div class="bg-layer-3" aria-hidden="true">
+        <!-- 반투명 대형 바이닐(LP) 레코드판 -->
+        <div class="bg-giant-lp lp-left"></div>
+        <div class="bg-giant-lp lp-right"></div>
+
+        <!-- 얇은 블루-퍼플 사운드웨이브 곡선 (SVG) -->
+        <svg class="soundwave-svg" viewBox="0 0 1440 360" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="waveBluePurple" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0" />
+                    <stop offset="30%" stop-color="#60a5fa" stop-opacity="0.34" />
+                    <stop offset="70%" stop-color="#8b5cf6" stop-opacity="0.36" />
+                    <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <path class="wave-curve c1" d="M-100,190 C240,80 560,300 900,170 C1180,60 1350,250 1560,160" fill="none" stroke="url(#waveBluePurple)" stroke-width="1.4" />
+            <path class="wave-curve c2" d="M-100,225 C310,315 620,105 960,215 C1230,305 1380,125 1560,205" fill="none" stroke="url(#waveBluePurple)" stroke-width="1" />
+        </svg>
+
+        <!-- 하단 은은한 주파수 이퀄라이저 바 -->
+        <div class="spectrum-equalizer">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         [전경 콘텐츠] 메인 레이아웃 컨테이너
+         ====================================================================== -->
+    <div class="container">
+        
+        <!-- 1. 헤더 영역: 차분한 타이틀과 서브 카피만 배치 -->
+        <header class="lounge-header">
+            <h1>MIDNIGHT FREQUENCY</h1>
+            <p class="header-subcopy">MIDNIGHT FREQUENCY // 무채색 밤을 채우는 깊은 울림</p>
+        </header>
+
+        <!-- 2. 메인 영역: <section> 안에 3개의 독립된 트랙 <article> 카드 -->
+        <section class="playlist-grid" aria-label="추천 플레이리스트">
+
+            <!-- ================= TRACK 01: 노엘 - 영원히 ================= -->
+            <article class="track-card">
+                <div class="track-top-info">
+                    <span class="mono-meta">TRACK 01 &middot; 02:14 AM</span>
+                    <span class="mono-tag">DEEP BASS</span>
+                </div>
+
+                <!-- 컬러 앨범 커버 + 절반쯤 튀어나와 360도 회전하는 LP 디스크 -->
+                <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="vinyl-showcase" title="YouTube에서 영원히 감상하기">
+                    <div class="album-jacket jacket-cyan-violet">
+                        <img src="song1.jpg" alt="노엘 - 영원히 앨범 커버" onerror="this.style.display='none'">
+                    </div>
+                    <div class="vinyl-slide">
+                        <div class="spinning-record label-cyan-violet"></div>
+                    </div>
+                </a>
+
+                <div class="title-block">
+                    <h2 class="song-title">영원히</h2>
+                    <p class="artist-name">노엘 (NO:EL)</p>
+                </div>
+
+                <div class="subtle-divider"></div>
+
+                <div class="description-area">
+                    <div class="text-group">
+                        <h3>ABOUT TRACK</h3>
+                        <p>
+                            2023년 발매된 EP 《TRIPONOEL》의 수록곡으로, 감성적인 기타 선율과 담백한 비트가 어우러진 멜로딕 힙합 트랙입니다. 자극적인 플로우보다 읊조리듯 내뱉는 톤과 서정적인 멜로디 라인이 중심을 이루며, 시간이 흘러도 변치 않기를 바라는 마음과 내면의 솔직한 감정을 담고 있습니다.
+                        </p>
+                    </div>
+
+                    <div class="text-group note-highlight">
+                        <h3>MY NOTE</h3>
+                        <p>
+                            힙합을 평소 즐겨 듣지 않는 사람도 거부감 없이 빠져들 수 있을 만큼 멜로디가 유려하고 감성적입니다. 늦은 밤 혼자 산책하거나 생각을 정리할 때 틀어두기 좋은 아련하고 차분한 무드를 선사합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-audio-footer">
+                    <div class="freq-bars" aria-label="주파수 밸런스">
+                        <div class="freq-item">
+                            <span>LOW</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 88%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>MID</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 72%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>HIGH</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 62%;"></i></div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.youtube.com/watch?v=Qpvg00jJqQk&list=RDQpvg00jJqQk&start_radio=1" target="_blank" rel="noopener noreferrer" class="player-bar-link">
+                        <div class="progress-rail">
+                            <div class="progress-fill" style="width: 46%;"></div>
+                        </div>
+                        <div class="player-meta-row">
+                            <span class="mono-time">01:31 / 03:18</span>
+                            <span class="mono-action">LISTEN ↗</span>
+                        </div>
+                    </a>
+                </div>
+            </article>
+
+            <!-- ================= TRACK 02: 카더가든 - homesweethome ================= -->
+            <article class="track-card">
+                <div class="track-top-info">
+                    <span class="mono-meta">TRACK 02 &middot; 03:08 AM</span>
+                    <span class="mono-tag">WARM MID</span>
+                </div>
+
+                <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="vinyl-showcase" title="YouTube에서 homesweethome 감상하기">
+                    <div class="album-jacket jacket-blue-magenta">
+                        <img src="song2.jpg" alt="카더가든 - homesweethome 앨범 커버" onerror="this.style.display='none'">
+                    </div>
+                    <div class="vinyl-slide">
+                        <div class="spinning-record label-blue-magenta"></div>
+                    </div>
+                </a>
+
+                <div class="title-block">
+                    <h2 class="song-title">homesweethome</h2>
+                    <p class="artist-name">카더가든 (Car, the garden)</p>
+                </div>
+
+                <div class="subtle-divider"></div>
+
+                <div class="description-area">
+                    <div class="text-group">
+                        <h3>ABOUT TRACK</h3>
+                        <p>
+                            2017년 발매된 정규 1집 《APARTMENT》의 타이틀곡입니다. 하루를 마치고 텅 빈 집에 돌아왔을 때 밀려오는 공허함과 외로움, 그리고 따뜻한 온기를 그리워하는 마음을 담았습니다. 담담하게 시작해 후반부로 갈수록 폭발하듯 터져 나오는 카더가든 특유의 허스키하고 깊은 음색과 밴드 사운드가 압권입니다.
+                        </p>
+                    </div>
+
+                    <div class="text-group note-highlight">
+                        <h3>MY NOTE</h3>
+                        <p>
+                            'Home Sweet Home'이라는 달콤한 제목과 달리, 지친 일상 끝에 마주하는 씁쓸한 고독을 역설적으로 그려내어 깊은 여운과 위로를 줍니다. 밤늦게 귀가하는 길에 들으면 누구나 한 번쯤 겪었을 감정을 정확히 건드려 주어 공감대를 형성하기 좋습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-audio-footer">
+                    <div class="freq-bars" aria-label="주파수 밸런스">
+                        <div class="freq-item">
+                            <span>LOW</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 75%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>MID</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 92%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>HIGH</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 78%;"></i></div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.youtube.com/watch?v=MV9kclfajk8" target="_blank" rel="noopener noreferrer" class="player-bar-link">
+                        <div class="progress-rail">
+                            <div class="progress-fill" style="width: 64%;"></div>
+                        </div>
+                        <div class="player-meta-row">
+                            <span class="mono-time">02:45 / 04:19</span>
+                            <span class="mono-action">LISTEN ↗</span>
+                        </div>
+                    </a>
+                </div>
+            </article>
+
+            <!-- ================= TRACK 03: A$AP Rocky - Am I Dreaming ================= -->
+            <article class="track-card">
+                <div class="track-top-info">
+                    <span class="mono-meta">TRACK 03 &middot; 04:12 AM</span>
+                    <span class="mono-tag">SUBWOOFER</span>
+                </div>
+
+                <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="vinyl-showcase" title="YouTube에서 Am I Dreaming 감상하기">
+                    <div class="album-jacket jacket-silver-emerald">
+                        <img src="song3.jpg" alt="A$AP Rocky - Am I Dreaming 앨범 커버" onerror="this.style.display='none'">
+                    </div>
+                    <div class="vinyl-slide">
+                        <div class="spinning-record label-silver-emerald"></div>
+                    </div>
+                </a>
+
+                <div class="title-block">
+                    <h2 class="song-title">Am I Dreaming</h2>
+                    <p class="artist-name">A$AP Rocky</p>
+                </div>
+
+                <div class="subtle-divider"></div>
+
+                <div class="description-area">
+                    <div class="text-group">
+                        <h3>ABOUT TRACK</h3>
+                        <p>
+                            프로듀서 메트로 부민(Metro Boomin)의 웅장한 현악기 편곡 위에 신예 보컬 로이지(Roisee)의 몽환적이고 아련한 목소리, 그리고 에이셉 라키(A$AP Rocky)의 묵직하면서도 절제된 랩이 완벽한 조화를 이룹니다. 꿈을 쫓는 과정에서의 외로움과 그럼에도 포기하지 않고 앞으로 나아가겠다는 다짐을 담았습니다.
+                        </p>
+                    </div>
+
+                    <div class="text-group note-highlight">
+                        <h3>MY NOTE</h3>
+                        <p>
+                            클래식한 스트링 사운드와 힙합 비트가 결합해 한 편의 영화를 보는 듯한 벅찬 감동과 압도적인 스케일을 전달합니다. 무언가에 도전하며 지쳐 있거나 동기부여가 필요한 친구에게 건네면, 몽환적인 분위기 속에서 강한 울림과 에너지를 선물할 수 있는 곡입니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-audio-footer">
+                    <div class="freq-bars" aria-label="주파수 밸런스">
+                        <div class="freq-item">
+                            <span>LOW</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 95%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>MID</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 80%;"></i></div>
+                        </div>
+                        <div class="freq-item">
+                            <span>HIGH</span>
+                            <div class="bar-bg"><i class="bar-val" style="--w: 86%;"></i></div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.youtube.com/watch?v=pPKiVVs0moQ&list=RDpPKiVVs0moQ&start_radio=1" target="_blank" rel="noopener noreferrer" class="player-bar-link">
+                        <div class="progress-rail">
+                            <div class="progress-fill" style="width: 52%;"></div>
+                        </div>
+                        <div class="player-meta-row">
+                            <span class="mono-time">02:12 / 04:16</span>
+                            <span class="mono-action">LISTEN ↗</span>
+                        </div>
+                    </a>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- 3. 푸터 영역: 작고 희미한 텍스트 한 줄 -->
+        <footer class="lounge-footer">
+            <p>MONOCHROME SOUND ARCHIVE &middot; LATE NIGHT WALK</p>
+        </footer>
+
+    </div>
+</body>
+</html>
