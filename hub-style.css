@@ -1,0 +1,174 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hub-wrapper {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+/* 헤더 영역 */
+.hub-header {
+    text-align: center;
+    margin-bottom: 52px;
+}
+
+.hub-kicker {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #64748b;
+    background-color: #e2e8f0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.hub-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.hub-header p {
+    font-size: 1rem;
+    color: #475569;
+}
+
+/* 3열 카드 그리드 */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.member-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 28px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-6px);
+    border-color: #94a3b8;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* 카드 상단 번호 & 라벨 */
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.member-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.member-role {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #64748b;
+}
+
+/* 카드 본문 */
+.card-body {
+    flex-grow: 1;
+    margin-bottom: 28px;
+}
+
+.card-body h2 {
+    font-size: 1.28rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 10px;
+    word-break: keep-all;
+}
+
+.card-body p {
+    font-size: 0.92rem;
+    color: #475569;
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+/* 카드 하단 버튼 영역 */
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background-color: #f1f5f9;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1e293b;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.member-card:hover .card-footer {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.arrow {
+    transition: transform 0.25s ease;
+}
+
+.member-card:hover .arrow {
+    transform: translateX(4px);
+}
+
+/* 푸터 */
+.hub-footer {
+    text-align: center;
+    margin-top: 52px;
+    font-size: 0.8rem;
+    color: #94a3b8;
+    letter-spacing: 0.06em;
+}
+
+/* 모바일 반응형 */
+@media (max-width: 860px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+
+    .hub-header h1 {
+        font-size: 2rem;
+    }
+}
