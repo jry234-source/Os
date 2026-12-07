@@ -15,8 +15,66 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- 필름 그레인 질감을 표현하기 위한 배경 오버레이 요소 -->
-  <div class="film-grain" aria-hidden="true"></div>
+  <div class="mood-backdrop" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       [레이어 1] 따뜻한 밤공기 그라데이션 & 부드러운 빛 번짐 + 필름 그레인
+       ====================================================================== -->
+  <div class="bg-ambient-wrap" aria-hidden="true">
+    <div class="soft-glow glow-warm"></div>
+    <div class="soft-glow glow-dusk"></div>
+    <div class="soft-glow glow-rose"></div>
+    <div class="soft-grain"></div>
+    <div class="ripple-veil"></div>
+  </div>
+
+  <!-- ======================================================================
+       [레이어 2] 감성 아카이브 노트 & 부유하는 빛 입자 + 잔잔한 파동
+       ====================================================================== -->
+  <div class="bg-mood-wrap" aria-hidden="true">
+    <span class="mood-tag tag-top">RAYUN // NIGHT SESSION</span>
+    <span class="mood-tag tag-bottom">WARM TAPE &middot; SLOW FADE</span>
+
+    <!-- 은은하게 떠다니는 작은 빛 입자들 -->
+    <span class="dust-dot dot-1"></span>
+    <span class="dust-dot dot-2"></span>
+    <span class="dust-dot dot-3"></span>
+    <span class="dust-dot dot-4"></span>
+    <span class="dust-dot dot-5"></span>
+
+    <!-- 부드럽게 일렁이는 사운드 라인 -->
+     <!-- 은은한 가로 필름/스캔라인 결 -->
+    <div class="film-scanlines"></div>
+
+    <!-- 밤하늘 별빛 반짝임 포인트 -->
+    <span class="star-spark spark-1"></span>
+    <span class="star-spark spark-2"></span>
+    <span class="star-spark spark-3"></span>
+    <svg class="gentle-wave" viewBox="0 0 1440 240" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="rayunWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0" />
+          <stop offset="35%" stop-color="#fda4af" stop-opacity="0.28" />
+          <stop offset="70%" stop-color="#a5b4fc" stop-opacity="0.26" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path
+        class="wave-line line-one"
+        d="M-80,125 C260,55 580,195 920,115 C1180,55 1340,175 1520,110"
+        fill="none"
+        stroke="url(#rayunWaveGrad)"
+        stroke-width="1.3"
+      />
+      <path
+        class="wave-line line-two"
+        d="M-80,150 C320,210 640,70 980,145 C1220,198 1360,85 1520,140"
+        fill="none"
+        stroke="url(#rayunWaveGrad)"
+        stroke-width="1"
+      />
+    </svg>
+  </div>
 
   <!-- 페이지 전체를 감싸는 메인 컨테이너 -->
   <div class="container">
@@ -33,11 +91,18 @@
       </p>
     </header>
 
+    <div class="filter-bar fade-in" role="tablist" aria-label="색감 무드 필터">
+  <button type="button" class="filter-btn is-active" data-filter="all">All Colors</button>
+  <button type="button" class="filter-btn" data-filter="groove">Crimson · Groove</button>
+  <button type="button" class="filter-btn" data-filter="warmth">Olive · Warmth</button>
+  <button type="button" class="filter-btn" data-filter="night">Mist Blue · Night</button>
+</div>
+
     <!-- 메인 콘텐츠 영역: 세 곡의 독립적인 섹션 구성 -->
     <main class="playlist-main">
       
       <!-- ==================== 첫 번째 곡 섹션 (흑백 필름 분위기) ==================== -->
-      <section class="song-card card-track-1 fade-in" aria-labelledby="track-1-title">
+<section class="song-card card-track-1 fade-in" data-mood="groove" aria-labelledby="track-1-title">
         <div class="card-accent-bar" aria-hidden="true"></div>
         <div class="card-inner">
           <div class="thumbnail-wrapper">
@@ -78,13 +143,19 @@
               <a href="https://youtu.be/fQZINA8WK0c?si=ltdpIr-kgnczb0Gx" target="_blank" rel="noopener noreferrer" class="youtube-link">
                 <span class="play-icon">▶</span> LISTEN ON YOUTUBE
               </a>
+               <button type="button" class="save-btn" aria-pressed="false">
+                <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 2.5h9v11l-4.5-3-4.5 3v-11z" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+                <span>Save Track</span>
+              </button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==================== 두 번째 곡 섹션 (여름날의 나른한 블루 분위기) ==================== -->
-      <section class="song-card card-track-2 fade-in" aria-labelledby="track-2-title">
+<section class="song-card card-track-2 fade-in" data-mood="warmth" aria-labelledby="track-2-title">
         <div class="card-accent-bar" aria-hidden="true"></div>
         <div class="card-inner">
           <div class="thumbnail-wrapper">
@@ -124,13 +195,19 @@
               <a href="https://youtu.be/23XkM3zVFk0?si=LRNpHY28kvZbseEd" target="_blank" rel="noopener noreferrer" class="youtube-link">
                 <span class="play-icon">▶</span> LISTEN ON YOUTUBE
               </a>
+               <button type="button" class="save-btn" aria-pressed="false">
+                <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 2.5h9v11l-4.5-3-4.5 3v-11z" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+                <span>Save Track</span>
+              </button>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ==================== 세 번째 곡 섹션 (몽환적이고 빈티지한 빛 번짐 분위기) ==================== -->
-      <section class="song-card card-track-3 fade-in" aria-labelledby="track-3-title">
+<section class="song-card card-track-3 fade-in" data-mood="night" aria-labelledby="track-3-title">
         <div class="card-accent-bar" aria-hidden="true"></div>
         <div class="card-inner">
           <div class="thumbnail-wrapper">
@@ -171,6 +248,12 @@
               <a href="https://youtu.be/oEw_sHlZ1uw?si=fx4nzN84rnH0U2sR" target="_blank" rel="noopener noreferrer" class="youtube-link">
                 <span class="play-icon">▶</span> LISTEN ON YOUTUBE
               </a>
+              <button type="button" class="save-btn" aria-pressed="false">
+                <svg class="btn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 2.5h9v11l-4.5-3-4.5 3v-11z" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+                <span>Save Track</span>
+              </button>
             </div>
           </div>
         </div>
@@ -185,7 +268,77 @@
     </footer>
 
   </div>
-</body>
-<div class="ambient-glow" aria-hidden="true"></div>
+<script>
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const songCards = document.querySelectorAll('.song-card');
 
+  // 각 카드가 어떤 무드/색깔인지 확실히 지정 (HTML에 data-mood가 빠져 있거나 달라도 동작)
+  const moodOrder = ['groove', 'warmth', 'night'];
+  songCards.forEach((card, index) => {
+    if (!card.dataset.mood && moodOrder[index]) {
+      card.dataset.mood = moodOrder[index];
+    }
+  });
+
+    const moodClassMap = {
+    all: '',
+    groove: 'mood-groove',
+    warmth: 'mood-warmth',
+    night: 'mood-night',
+  };
+
+  function applyFilter(filterValue) {
+    filterButtons.forEach((btn) => {
+      const isMatch = btn.dataset.filter === filterValue;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    // 페이지 배경 무드 클래스 교체
+    document.body.classList.remove('mood-groove', 'mood-warmth', 'mood-night');
+    const nextMoodClass = moodClassMap[filterValue];
+    if (nextMoodClass) {
+      document.body.classList.add(nextMoodClass);
+    }
+
+    songCards.forEach((card) => {
+      const cardMood = card.dataset.mood;
+      const shouldShow = filterValue === 'all' || cardMood === filterValue;
+      card.style.display = shouldShow ? '' : 'none';
+    });
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter);
+    });
+  });
+
+  // 저장(Save Track) 상태 유지
+  const STORAGE_KEY = 'rayun_saved_tracks_v1';
+  const savedSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+  const saveButtons = document.querySelectorAll('.save-btn');
+  saveButtons.forEach((btn, idx) => {
+    const trackId = `track-${idx + 1}`;
+    const labelSpan = btn.querySelector('span');
+
+    const applySavedState = (isSaved) => {
+      btn.setAttribute('aria-pressed', String(isSaved));
+      btn.classList.toggle('is-saved', isSaved);
+      if (labelSpan) labelSpan.textContent = isSaved ? 'Saved' : 'Save Track';
+    };
+
+    applySavedState(savedSet.has(trackId));
+
+    btn.addEventListener('click', () => {
+      const nextState = btn.getAttribute('aria-pressed') !== 'true';
+      if (nextState) savedSet.add(trackId);
+      else savedSet.delete(trackId);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedSet]));
+      applySavedState(nextState);
+    });
+  });
+</script>
+  </body>
 </html>
