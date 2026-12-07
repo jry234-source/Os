@@ -1,1 +1,191 @@
-temp
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY PLAYLIST — 내 인생의 명곡</title>
+  
+  <!-- 빈티지 아카이브 감성을 위한 웹폰트 연결 (Pretendard & Cormorant Garamond) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- style.css 파일과 연결 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 필름 그레인 질감을 표현하기 위한 배경 오버레이 요소 -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- 페이지 전체를 감싸는 메인 컨테이너 -->
+  <div class="container">
+    
+    <!-- 상단 헤더 영역: 메인 타이틀 및 플레이리스트 소개 -->
+    <header class="playlist-header fade-in">
+      <p class="archive-tag">-ANALOGUE PALETTE ARCHIVE-</p>
+      <h1 class="main-title">MY PLAYLIST</h1>
+      
+      <!-- [직접 입력] 플레이리스트 전체를 소개하는 문구를 아래 <p> 태그 안에 수정해서 입력하세요 -->
+      <p class="subtitle">
+        당신의 오늘 하루는 어떤 색인가요?<br>
+        그날의 기분을 따라 들으면 좋을 세 가지 색의 노래들
+      </p>
+    </header>
+
+    <!-- 메인 콘텐츠 영역: 세 곡의 독립적인 섹션 구성 -->
+    <main class="playlist-main">
+      
+      <!-- ==================== 첫 번째 곡 섹션 (흑백 필름 분위기) ==================== -->
+      <section class="song-card card-track-1 fade-in" aria-labelledby="track-1-title">
+        <div class="card-accent-bar" aria-hidden="true"></div>
+        <div class="card-inner">
+          <div class="thumbnail-wrapper">
+            <img src="song.4.jpg" alt="noizu - slay to the rhythm 썸네일" class="song-thumbnail">
+            <span class="track-number">TRACK 01</span>
+          </div>
+
+          <div class="song-content">
+            <div class="song-header">
+              <div class="meta-row">
+  <span class="mood-badge">CRIMSON BURGUNDY</span>
+  <span class="vibe-tag">#MIDNIGHT_GROOVE</span>
+</div>
+              <h2 id="track-1-title" class="song-title">Slay to the rhythm</h2>
+              <p class="artist-name">noizu</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- 노래에 대한 간단한 소개 구역 -->
+            <div class="info-block">
+              <h3 class="block-label">ABOUT THE TRACK</h3>
+              <p class="song-description">
+                단단한 베이스라인과 멈추지 않는 그루브가 어우러진 일렉트로닉 하우스 트랙이다. 어두운 밤 공기를 가르는 붉은 사이렌 불빛이 떠오르게 하는 박자의 강렬한 대비, 군더더기 없이 감각적인 리듬이 밤의 공기를 단숨에 깨운다.
+              </p>
+            </div>
+
+            <!-- 노래에 대한 나의 감상과 개인적인 이야기 구역 -->
+            <div class="info-block personal-story-block">
+              <h3 class="block-label">MY STORY &amp; NOTES</h3>
+              <p class="personal-story">
+                때로는 조용한 위로보다, 모든 생각을 멈추게 만드는 리듬이 더 큰 휴식이 될 때가 있다. 마음이 무겁게 가라앉아 아무것도 하기 싫은 날, 이 곡을 틀고 박자에 몸을 맡기다 보면 복잡했던 머릿속이 비워지고 다시 나아갈 힘이 생김을 느낀다.
+              </p>
+            </div>
+
+            <!-- 유튜브 영상 링크 -->
+            <div class="card-footer">
+              <a href="https://youtu.be/fQZINA8WK0c?si=ltdpIr-kgnczb0Gx" target="_blank" rel="noopener noreferrer" class="youtube-link">
+                <span class="play-icon">▶</span> LISTEN ON YOUTUBE
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 두 번째 곡 섹션 (여름날의 나른한 블루 분위기) ==================== -->
+      <section class="song-card card-track-2 fade-in" aria-labelledby="track-2-title">
+        <div class="card-accent-bar" aria-hidden="true"></div>
+        <div class="card-inner">
+          <div class="thumbnail-wrapper">
+            <img src="song.5.jpg" alt="주혜린 - 미친 건가 썸네일" class="song-thumbnail">
+            <span class="track-number">TRACK 02</span>
+          </div>
+
+          <div class="song-content">
+            <div class="song-header">
+              <div class="meta-row">
+  <span class="mood-badge">OLIVE SAGE</span>
+  <span class="vibe-tag">#QUIET_WARMTH</span>
+</div>
+              <h2 id="track-2-title" class="song-title">미친 건가</h2>
+              <p class="artist-name">주혜린</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- 노래에 대한 간단한 소개 구역 -->
+            <div class="info-block">
+              <h3 class="block-label">ABOUT THE TRACK</h3>
+              <p class="song-description">
+                꾸미지 않은 담백한 보컬과 진솔한 가사가 인상적인 곡이다. 감정의 결이 천천히 스며드는 곡이다. 조용히 귓가에 맴도는 맑은 멜로디를 따라가다보면 어느새 곡이 전하는 감정에 천천히 스며들 수 있다.
+              </p>
+            </div>
+
+            <!-- 노래에 대한 나의 감상과 개인적인 이야기 구역 -->
+            <div class="info-block personal-story-block">
+              <h3 class="block-label">MY STORY &amp; NOTES</h3>
+              <p class="personal-story">
+                유독 생각이 많아져 스스로에게 자꾸만 질문을 던지게 되는 밤, 이 노래를 들어보자. 이 곡은 우리에게 억지로 괜찮다고 말하지 않고, 그저 조용히 옆자리에 앉아 마음을 들어주는 듯한 온기를 건넨다. 숨을 깊이 들이마시며 흔들리는 마음을 차분히 다독이고 싶을 때 이 노래를 들어보길 추천한다.            </p>
+            </div>
+
+            <!-- 유튜브 영상 링크 -->
+            <div class="card-footer">
+              <a href="https://youtu.be/23XkM3zVFk0?si=LRNpHY28kvZbseEd" target="_blank" rel="noopener noreferrer" class="youtube-link">
+                <span class="play-icon">▶</span> LISTEN ON YOUTUBE
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 세 번째 곡 섹션 (몽환적이고 빈티지한 빛 번짐 분위기) ==================== -->
+      <section class="song-card card-track-3 fade-in" aria-labelledby="track-3-title">
+        <div class="card-accent-bar" aria-hidden="true"></div>
+        <div class="card-inner">
+          <div class="thumbnail-wrapper">
+            <img src="song.2.jpg" alt="박진휘 - 나태함과 여름밤 썸네일" class="song-thumbnail">
+            <span class="track-number">TRACK 03</span>
+          </div>
+
+          <div class="song-content">
+            <div class="song-header">
+              <div class="meta-row">
+  <span class="mood-badge">DUSTY MIST BLUE</span>
+  <span class="vibe-tag">#SUMMER_IDLENESS</span>
+</div>
+              <h2 id="track-3-title" class="song-title">나태함과 여름밤</h2>
+              <p class="artist-name">박진휘</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- 노래에 대한 간단한 소개 구역 -->
+            <div class="info-block">
+              <h3 class="block-label">ABOUT THE TRACK</h3>
+              <p class="song-description">
+                느리게 흘러가는 시간과 미지근한 여름밤의 공기가 고스란히 담긴 감성적인 트랙이다. 나른하고 잔잔한 사운드가 어우러져 밤 시간대에 특히 잘 어울리며, 아련한 여운을 남긴다.
+              </p>
+            </div>
+
+            <!-- 노래에 대한 나의 감상과 개인적인 이야기 구역 -->
+            <div class="info-block personal-story-block">
+              <h3 class="block-label">MY STORY &amp; NOTES</h3>
+              <p class="personal-story">
+                아무것도 하지 않고 멍하니 시간을 흘려보낸 날, 가장 먼저 찾게 되는 노래다. 늘 뭔가를 해야 한다는 조급함 속에서 ‘잠시 느슨해져도 괜찮다’고 말해주는 것 같아, 해낸 게 없는 것 같아 속상하던 날도 결코 헛된 하루가 아니었음을 느끼게 해준다.
+              </p>
+            </div>
+
+            <!-- 유튜브 영상 링크 -->
+            <div class="card-footer">
+              <a href="https://youtu.be/oEw_sHlZ1uw?si=fx4nzN84rnH0U2sR" target="_blank" rel="noopener noreferrer" class="youtube-link">
+                <span class="play-icon">▶</span> LISTEN ON YOUTUBE
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 하단 푸터 영역 -->
+    <footer class="playlist-footer fade-in">
+      <!-- [직접 입력] 하단 마무리 문구를 수정하고 싶다면 아래 내용을 변경하세요 -->
+      <p>CURATED FOR OPEN SOURCE DEVELOPMENT &amp; APPLICATION · LATE NIGHT ARCHIVE</p>
+    </footer>
+
+  </div>
+</body>
+<div class="ambient-glow" aria-hidden="true"></div>
+
+</html>
