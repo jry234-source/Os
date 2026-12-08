@@ -1,0 +1,333 @@
+/* [수정 위치: 전역 색상 변수] 아래 hex/rgba 값을 바꾸면 배경, 포인트 색, 글자색이 함께 변경됩니다. */
+:root {
+  /* 배경 위->아래 그라데이션 색 (짙은 미드나잇 네이비 ~ 차콜) */
+  --bg-top: #090e1a;
+  --bg-mid: #101726;
+  --bg-bottom: #171c29;
+
+  /* 카드 및 나의 의견 박스 배경색 */
+  --card-bg: rgba(22, 28, 44, 0.84);
+  --card-bg-hover: rgba(30, 38, 60, 0.94);
+  --opinion-bg: rgba(13, 18, 30, 0.66);
+
+  /* 포인트 컬러: 소프트 라벤더 / 은은한 앰버 (앰버 강조 시 --accent-primary를 #e0b084로 변경 가능) */
+  --accent-primary: #c0b2f0;
+  --accent-secondary: #d9be9c;
+
+  /* 카드 테두리 및 부드러운 그림자 빛 */
+  --card-border: rgba(192, 178, 240, 0.18);
+  --card-border-hover: rgba(192, 178, 240, 0.46);
+  --ambient-glow: rgba(192, 178, 240, 0.14);
+
+  /* 텍스트 컬러: 아이보리·미색 계열 */
+  --text-main: #f5f3ee;
+  --text-body: #dcd9d2;
+  --text-muted: #a3a8ba;
+}
+
+/* 기본 여백 초기화 및 부드러운 스크롤 */
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* [수정 위치: 전체 배경 그라데이션 및 기본 폰트/자간/줄간격] */
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+  color: var(--text-body);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 상단 잔잔한 조명 효과 레이어 */
+body::before {
+  content: "";
+  position: fixed;
+  top: -16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82vw;
+  height: 46vh;
+  background: radial-gradient(circle, rgba(192, 178, 240, 0.1) 0%, rgba(9, 14, 26, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* [수정2] 전체 컨테이너 여백(padding) 미세 조정 */
+.container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 72px 22px 56px;
+  animation: gentleFadeIn 1.05s ease-out forwards;
+}
+
+/* [수정2] 상단 헤더 하단 여백 조정 */
+.site-header {
+  text-align: center;
+  margin-bottom: 54px;
+  max-width: 780px;
+}
+
+.playlist-kicker {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--accent-secondary);
+  letter-spacing: 0.22em;
+  margin-bottom: 10px;
+  opacity: 0.88;
+}
+
+.playlist-title {
+  font-size: clamp(1.75rem, 3.1vw, 2.35rem);
+  font-weight: 300;
+  color: var(--text-main);
+  letter-spacing: 0.12em;
+  opacity: 0.92;
+  margin-bottom: 12px;
+}
+
+.playlist-title span {
+  color: var(--accent-primary);
+}
+
+.playlist-subtitle {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* [수정2] 세 곡 카드 간 세로 여백(gap) 미세 조정 */
+.playlist-main {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+/* [수정2] 트랙 카드 내부 여백(padding) 및 호버 전환(transition) 설정 */
+.track-card {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 30px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 18px 45px rgba(4, 7, 15, 0.55), 0 0 28px var(--ambient-glow);
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease, background-color 0.4s ease;
+}
+
+/* [수정2] 카드 호버 느낌 미세 조정: 부드러운 부상(translateY) + 은은한 라벤더 글로우 */
+.track-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  background-color: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: 0 26px 58px rgba(4, 7, 15, 0.7), 0 0 42px rgba(192, 178, 240, 0.25);
+}
+
+/* [수정 위치: 썸네일 가로 폭(flex-basis) 및 비율(aspect-ratio)] */
+.track-media {
+  flex: 0 0 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 썸네일 이미지 스타일: 정사각형 크롭 및 테두리/그림자 */
+.track-thumbnail {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+.track-card:hover .track-thumbnail {
+  transform: scale(1.025);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 트랙 본문 영역 */
+.track-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 17px;
+}
+
+.track-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(192, 178, 240, 0.16);
+}
+
+.track-index {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--accent-secondary);
+  letter-spacing: 0.08em;
+}
+
+/* [수정 위치: 곡 제목(h2) 폰트 크기·굵기·색상] */
+.track-title {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--accent-primary);
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+
+.track-artist {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+/* 노래 소개 및 나의 의견 블록 */
+.track-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.block-label {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--accent-secondary);
+  letter-spacing: 0.06em;
+  opacity: 0.92;
+}
+
+.track-description {
+  font-size: 0.94rem;
+  font-weight: 300;
+  color: var(--text-body);
+  line-height: 1.8;
+}
+
+/* [수정2] 나의 의견 영역 여백 및 강조선 미세 조정 */
+.track-opinion {
+  background-color: var(--opinion-bg);
+  border-left: 2px solid var(--accent-primary);
+  border-radius: 0 12px 12px 0;
+  padding: 13px 17px;
+}
+
+.opinion-text {
+  font-size: 0.93rem;
+  font-weight: 300;
+  color: var(--text-main);
+  line-height: 1.8;
+}
+
+/* [수정2] 유튜브 링크 버튼 호버 전환 미세 조정 */
+.track-actions {
+  margin-top: 4px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.youtube-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 17px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-main);
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 178, 240, 0.32);
+  background: rgba(192, 178, 240, 0.09);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.youtube-link:hover {
+  background: rgba(192, 178, 240, 0.24);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(192, 178, 240, 0.2);
+}
+
+/* 하단 푸터 스타일 */
+.site-footer {
+  margin-top: 60px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  opacity: 0.75;
+  letter-spacing: 0.06em;
+}
+
+.back-to-top {
+  color: var(--accent-secondary);
+  text-decoration: none;
+  font-size: 0.78rem;
+  transition: color 0.3s ease;
+}
+
+.back-to-top:hover {
+  color: var(--accent-primary);
+}
+
+/* 페이지 진입 fade-in 애니메이션 */
+@keyframes gentleFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* [수정 위치: 화면 너비 680px 이하 모바일/좁은 창 반응형 레이아웃] */
+@media (max-width: 680px) {
+  .track-card {
+    flex-direction: column;
+    padding: 22px;
+    gap: 20px;
+  }
+
+  .track-media {
+    flex: none;
+    width: 100%;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .track-actions {
+    justify-content: flex-start;
+  }
+}
